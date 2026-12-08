@@ -19,7 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22, 24]
+        # The dev toolchain (pnpm 11) needs Node 22.13+. Shipped bundles target Node 20 — see runtime-node20.
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -42,6 +43,18 @@ jobs:
       - name: Skill validation (project rules)
         run: pnpm skill:validate
 
+  runtime-node20:
+    name: Bundles run on Node 20 (minimum supported runtime)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          package-manager-cache: false
+      # The committed bundles are what users run; CI's build job verifies they match a fresh build.
+      - run: node scripts/smoke-runtime.mjs plugins/claude-code/zero-budget-mcp/server/zero-budget-mcp.mjs zero-budget/scripts/zerobudget.mjs
+
   skill-spec:
     name: Agent Skills spec + plugin manifests
     runs-on: ubuntu-latest
@@ -53,6 +66,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          package-manager-cache: false
       - name: JSON manifests parse
         run: |
           for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/claude-code/zero-budget-mcp/.claude-plugin/plugin.json plugins/claude-code/zero-budget-mcp/.mcp.json plugins/openai/plugin.json plugins/cursor/plugin.json; do
@@ -72,6 +86,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
       - run: python3 scripts/build_dist.py
       - run: python3 scripts/verify_dist.py
       - uses: actions/upload-artifact@v4
