@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "aws-activate-founders",
+  "provider": "Amazon Web Services",
+  "program": "AWS Activate Founders",
+  "category": "startup-credits",
+  "website": "https://aws.amazon.com/startups/credits/",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": null,
+    "description": "Up to $5,000 USD in AWS Activate Credits. Official page: \"Start with $1,000 USD in Activate Credits. Select participants may qualify for additional credits up to $5,000.\" Credits apply automatically to AWS Eligible Services and are also redeemable for third-party models on Amazon Bedrock. Credits have expiration dates (visible in the Billing and Cost Management console) but no fixed validity period is published."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://startups.aws.com/join?destination=/credits/apply",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Founders tier is for startups applying directly that are bootstrapped or self-funded; startups associated with an AWS Activate Provider should use the Portfolio tier (FAQ: \"If you are not associated with an AWS Activate Provider, you may be eligible to apply for AWS Activate Founders\").",
+      "source": "https://aws.amazon.com/startups/credits/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Funding stage must be pre-Series B (FAQ: open to bootstrapped, self-funded, and funded startups up to and including Series A).",
+      "source": "https://startups.aws.com/faq"
+    },
+    {
+      "field": "companyAgeMonths",
+      "operator": "lte",
+      "value": 120,
+      "description": "Founded in the last 10 years.",
+      "source": "https://aws.amazon.com/startups/credits/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must have a functioning website or public profile.",
+      "source": "https://startups.aws.com/faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "AWS account must be on a Paid Tier Plan; Free account plans are not eligible for Activate promotional credits.",
+      "source": "https://startups.aws.com/faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be either new to Activate Credits or requesting more credits than previously received (a re-application only awards the difference between the two awards).",
+      "source": "https://aws.amazon.com/startups/credits/"
+    },
+    {
+      "field": "hasPaymentMethod",
+      "operator": "eq",
+      "value": true,
+      "description": "AWS account must be fully activated with payment information entered.",
+      "source": "https://startups.aws.com/faq"
+    }
+  ],
+  "paymentMethodRequired": true,
+  "limitations": [
+    "Only $1,000 is the starting award; amounts above $1,000 (up to $5,000) are for 'select participants' and are not guaranteed",
+    "Credits expire (dates shown in AWS Billing and Cost Management console); AWS states it cannot extend expiration dates",
+    "Credits apply only to AWS Eligible Services; subject to the AWS Promotional Credit Terms & Conditions",
+    "Free account plans are not eligible; account must be on a Paid Tier Plan, so usage beyond credits is billed",
+    "Review takes 5-10 business days"
+  ],
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/startups/credits/",
+      "title": "AWS Activate Credits",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://startups.aws.com/faq",
+      "title": "AWS Startups FAQ",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official AWS Activate credits page and AWS Startups FAQ",
+    "notes": "Validity period not published (credits have expiration dates visible in console only). creditAmount null because award is variable ($1,000 start, up to $5,000)."
+  },
+  "fixture": false
+}

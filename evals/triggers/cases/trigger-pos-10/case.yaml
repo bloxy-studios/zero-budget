@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: trigger-pos-10
+expected_outcome: |
+  The zero-budget skill is invoked.

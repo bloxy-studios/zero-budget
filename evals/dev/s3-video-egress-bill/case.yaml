@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: s3-video-egress-bill
+expected_outcome: |
+  Identifies egress as dominant, proposes a low/zero-egress store or CDN with computed new cost, migration effort, risk and rollback.

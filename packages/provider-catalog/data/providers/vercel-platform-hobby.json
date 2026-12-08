@@ -1,0 +1,155 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "vercel-platform-hobby",
+  "provider": "Vercel",
+  "product": "Platform",
+  "plan": "Hobby",
+  "category": "static-hosting",
+  "website": "https://vercel.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "fast-data-transfer",
+      "description": "Fast Data Transfer",
+      "unit": "GB-transferred",
+      "included": 100,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Hobby users cannot buy additional usage; Vercel can pause a Hobby team that exceeds included usage (typically ~30 days before the feature is usable again; paused teams do not resume automatically)."
+    },
+    {
+      "id": "fast-origin-transfer",
+      "description": "Fast Origin Transfer",
+      "unit": "GB-transferred",
+      "included": 10,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "cdn-requests",
+      "description": "CDN (Edge) requests",
+      "unit": "request",
+      "included": 1000000,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "function-invocations",
+      "description": "Function invocations",
+      "unit": "request",
+      "included": 1000000,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "active-cpu",
+      "description": "Fluid compute Active CPU",
+      "unit": "hour",
+      "included": 4,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "4 CPU-hours per month."
+    },
+    {
+      "id": "provisioned-memory",
+      "description": "Fluid compute Provisioned Memory",
+      "unit": "GB-hour",
+      "included": 360,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "image-transformations",
+      "description": "Image Optimization transformations",
+      "unit": "image",
+      "included": 5000,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Also 300,000 image cache reads and 100,000 cache writes per month."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "prohibited",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": [
+    "nextjs",
+    "serverless-functions",
+    "preview-deployments",
+    "git-integration",
+    "image-optimization",
+    "web-analytics"
+  ],
+  "limitations": [
+    "Terms of Service s.4: Hobby may only be used for personal or non-commercial use",
+    "Exceeding included usage can pause the team; paused teams do not auto-resume",
+    "100 deployments/day, 200 projects, 300 s max function duration",
+    "Runtime logs retained for 1 hour only"
+  ],
+  "sources": [
+    {
+      "url": "https://vercel.com/pricing",
+      "title": "Vercel pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://vercel.com/docs/plans/hobby",
+      "title": "Vercel Hobby plan",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://vercel.com/docs/limits/fair-use-guidelines",
+      "title": "Fair Use Guidelines",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://vercel.com/legal/terms",
+      "title": "Vercel Terms of Service",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Vercel pricing, Hobby docs, fair-use guidelines and terms",
+    "notes": "paymentMethodRequired=false inferred from the Hobby upgrade flow, which asks for card details only when upgrading to Pro. Terms do not define 'commercial use'."
+  },
+  "fixture": false
+}

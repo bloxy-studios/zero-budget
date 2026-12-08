@@ -1,0 +1,108 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "github-actions-free",
+  "provider": "GitHub",
+  "product": "Actions",
+  "plan": "GitHub Free",
+  "category": "ci-cd",
+  "website": "https://github.com/features/actions",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "included-compute",
+      "description": "Included compute for private repos (GitHub-hosted runners)",
+      "unit": "other",
+      "included": 12,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": null,
+      "notes": "Included usage is now a USD amount ($12/month), not minutes. Usage is blocked once consumed if no valid payment method is on file; with one, additional usage is billed (budgets may cap it)."
+    },
+    {
+      "id": "linux-x64-2core-minutes",
+      "description": "Linux x64 2-core runner minutes (beyond included compute)",
+      "unit": "build-minute",
+      "included": null,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.006
+          }
+        ]
+      },
+      "notes": "Draws from the $12 included compute; Windows 2-core $0.010/min, macOS 3-4 core $0.062/min, Linux arm64 2-core $0.005/min."
+    },
+    {
+      "id": "artifact-storage",
+      "description": "Artifact + Packages shared storage",
+      "unit": "GB-month",
+      "included": 0.5,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.25
+          }
+        ]
+      },
+      "notes": "500 MB included. Cache storage: 10 GB per repository, $0.07/GB-month beyond."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": true,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["ci-cd", "github-hosted-runners", "self-hosted-runners", "matrix-builds", "artifacts", "caching"],
+  "limitations": [
+    "Public repos on standard GitHub-hosted runners are free; private repos draw from $12/month included compute",
+    "Without a payment method, private-repo workflows stop when included compute is used",
+    "With a payment method, overage is billed automatically (set a budget)",
+    "Larger runners require a valid payment method"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "title": "GitHub Actions billing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official GitHub Actions billing docs",
+    "notes": "Self-hosted runners and standard runners in public repos are free and don't reduce included usage. Overage set to 'billed' because billing is automatic once a payment method is on file; default (no card) is blocked."
+  },
+  "fixture": false
+}

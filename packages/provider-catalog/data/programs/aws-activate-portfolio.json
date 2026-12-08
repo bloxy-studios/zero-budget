@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "aws-activate-portfolio",
+  "provider": "Amazon Web Services",
+  "program": "AWS Activate Portfolio",
+  "category": "startup-credits",
+  "website": "https://aws.amazon.com/startups/credits/",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": null,
+    "description": "Up to $200,000 USD in AWS Activate Credits for pre-Series B startups with an Org ID from an AWS Activate Provider (accelerator, angel investor, or VC firm). Credits apply automatically to AWS Eligible Services and are also redeemable for third-party models on Amazon Bedrock. A separate invite-only tier ($200,000+) exists for startups ready to scale post-Portfolio."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://startups.aws.com/join?destination=/credits/apply",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must have an Organization ID (Org ID) from an AWS Activate Provider (e.g. accelerator, angel investor, or venture capital firm). The Org ID is confidential and is not a promotional code.",
+      "source": "https://aws.amazon.com/startups/credits/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Funding stage must be pre-Series B (FAQ: up to and including Series A).",
+      "source": "https://startups.aws.com/faq"
+    },
+    {
+      "field": "companyAgeMonths",
+      "operator": "lte",
+      "value": 120,
+      "description": "Founded in the last 10 years.",
+      "source": "https://aws.amazon.com/startups/credits/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must have a functioning website or public profile.",
+      "source": "https://startups.aws.com/faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "AWS account must be on a Paid Tier Plan; Free account plans are not eligible for Activate promotional credits.",
+      "source": "https://startups.aws.com/faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be either new to Activate Credits or requesting more credits than previously received; re-applicants receive only the difference between the new and previously approved award.",
+      "source": "https://startups.aws.com/faq"
+    },
+    {
+      "field": "hasPaymentMethod",
+      "operator": "eq",
+      "value": true,
+      "description": "AWS account must be fully activated with payment information entered.",
+      "source": "https://startups.aws.com/faq"
+    }
+  ],
+  "paymentMethodRequired": true,
+  "limitations": [
+    "Requires an Activate Provider Org ID; not available to unaffiliated/self-funded startups (use Activate Founders)",
+    "Award is 'up to' $200,000; actual amount depends on the provider offer and review",
+    "Credits expire (dates shown in AWS Billing and Cost Management console); AWS states it cannot extend expiration dates",
+    "Credits apply only to AWS Eligible Services; subject to the AWS Promotional Credit Terms & Conditions",
+    "Re-applying only awards the difference over a previously approved award"
+  ],
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/startups/credits/",
+      "title": "AWS Activate Credits",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://startups.aws.com/faq",
+      "title": "AWS Startups FAQ",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official AWS Activate credits page and AWS Startups FAQ",
+    "notes": "Validity period not published. The FAQ does not state whether Founders and Portfolio awards can be combined; it says Portfolio re-applicants receive the difference over a prior award."
+  },
+  "fixture": false
+}

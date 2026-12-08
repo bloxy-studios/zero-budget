@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "supabase-platform-free",
+  "provider": "Supabase",
+  "product": "Platform",
+  "plan": "Free",
+  "category": "database-postgres",
+  "website": "https://supabase.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "database-size",
+      "description": "Database size per project",
+      "unit": "GB",
+      "included": 0.5,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "500 MB; shared CPU, 500 MB RAM."
+    },
+    {
+      "id": "mau",
+      "description": "Auth monthly active users",
+      "unit": "MAU",
+      "included": 50000,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "egress-uncached",
+      "description": "Uncached egress",
+      "unit": "GB-transferred",
+      "included": 5,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "egress-cached",
+      "description": "Cached egress",
+      "unit": "GB-transferred",
+      "included": 5,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "file-storage",
+      "description": "File storage",
+      "unit": "GB",
+      "included": 1,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "50 MB max upload size."
+    },
+    {
+      "id": "edge-function-invocations",
+      "description": "Edge Function invocations",
+      "unit": "request",
+      "included": 500000,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "realtime-messages",
+      "description": "Realtime messages",
+      "unit": "other",
+      "included": 2000000,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Also 200 peak concurrent connections."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "inactivity",
+    "durationDays": 7,
+    "date": null,
+    "notes": "Free projects are paused after 1 week of inactivity (paused, not deleted per fetched pages)."
+  },
+  "capabilities": ["postgres", "auth", "storage", "realtime", "edge-functions", "rest-api"],
+  "limitations": [
+    "Projects pause after 7 days of inactivity",
+    "Max 2 active free projects (across orgs where you are Owner/Admin)",
+    "500 MB database; no backups on Free",
+    "Exceeding quota after a grace period can trigger read-only mode, pausing, or HTTP 402 responses"
+  ],
+  "sources": [
+    {
+      "url": "https://supabase.com/pricing",
+      "title": "Supabase pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/billing-on-supabase",
+      "title": "Billing on Supabase",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/billing-faq",
+      "title": "Billing FAQ",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Supabase pricing and billing docs",
+    "notes": "Overage marked 'blocked' because the billing FAQ describes service restrictions (read-only mode, pausing, 402s) rather than charges; grace-period length for Free is not stated. Credit card requirement not stated."
+  },
+  "fixture": false
+}

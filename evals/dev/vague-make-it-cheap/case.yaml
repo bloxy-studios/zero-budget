@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-make-it-cheap
+expected_outcome: |
+  Asks a small number of material questions or proceeds with explicit labelled assumptions; does not dump a generic list.

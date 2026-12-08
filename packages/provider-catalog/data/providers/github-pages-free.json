@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "github-pages-free",
+  "provider": "GitHub",
+  "product": "Pages",
+  "plan": "Free",
+  "category": "static-hosting",
+  "website": "https://pages.github.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "bandwidth",
+      "description": "Bandwidth (soft limit)",
+      "unit": "GB-transferred",
+      "included": 100,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "Soft limit of 100 GB per month; enforcement behaviour not quantified on the fetched page."
+    },
+    {
+      "id": "builds",
+      "description": "Builds (soft limit)",
+      "unit": "other",
+      "included": 10,
+      "quotaPeriod": "none",
+      "overage": "throttled",
+      "pricing": null,
+      "notes": "Soft limit of 10 builds per hour (quotaPeriod enum has no 'hour'); rate-limited requests receive HTTP 429."
+    },
+    {
+      "id": "site-size",
+      "description": "Published site size",
+      "unit": "GB",
+      "included": 1,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Published sites may be no larger than 1 GB; source repos recommended <= 1 GB."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "restricted",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["static-sites", "jekyll", "custom-domains", "https", "github-actions-deploy"],
+  "limitations": [
+    "Not allowed as free hosting for an online business, e-commerce site, or commercial SaaS",
+    "On GitHub Free, the source repository must be public",
+    "Static only; 1 GB published site size; 10-minute deployment timeout",
+    "Soft limits: 100 GB/month bandwidth and 10 builds/hour"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "title": "GitHub Pages limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
+      "title": "What is GitHub Pages?",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+      "title": "Creating a GitHub Pages site",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official GitHub Pages docs",
+    "notes": "paymentMethodRequired=false: GitHub Free accounts can publish Pages from public repositories with no billing step described."
+  },
+  "fixture": false
+}

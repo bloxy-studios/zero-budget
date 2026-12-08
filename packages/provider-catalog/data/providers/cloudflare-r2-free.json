@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "cloudflare-r2-free",
+  "provider": "Cloudflare",
+  "product": "R2",
+  "plan": "Free tier (Standard storage)",
+  "category": "object-storage",
+  "website": "https://www.cloudflare.com/developer-platform/products/r2/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "storage",
+      "description": "Standard storage",
+      "unit": "GB-month",
+      "included": 10,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.0185
+          }
+        ]
+      },
+      "notes": "Free tier only applies to Standard storage (not Infrequent Access). Price raised from $0.015 to $0.0185/GB-month; existing pay-as-you-go subscriptions keep $0.015 until 2027-03-15."
+    },
+    {
+      "id": "class-a-operations",
+      "description": "Class A operations (writes, lists)",
+      "unit": "request",
+      "included": 1000000,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1000000,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 4.5
+          }
+        ]
+      },
+      "notes": null
+    },
+    {
+      "id": "class-b-operations",
+      "description": "Class B operations (reads)",
+      "unit": "request",
+      "included": 10000000,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1000000,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.36
+          }
+        ]
+      },
+      "notes": null
+    }
+  ],
+  "paymentMethodRequired": true,
+  "overagesPossible": true,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["s3-compatible-api", "zero-egress-fees", "workers-binding", "infrequent-access-tier"],
+  "limitations": [
+    "Requires an R2 subscription via checkout before use; usage beyond the free tier is billed monthly",
+    "Free tier excludes Infrequent Access storage (which also has a 30-day minimum storage duration)",
+    "Failed payment can suspend bucket access (requests return errors)"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "title": "R2 pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/r2/get-started/",
+      "title": "R2 get started",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/billing/understand/billing-policy/",
+      "title": "Cloudflare billing policy",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/billing/understand/usage-based-billing/",
+      "title": "Usage-based billing",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official R2 pricing, get-started and Cloudflare billing docs",
+    "notes": "R2 get-started: 'You need a Cloudflare account with an R2 subscription' via a checkout flow. Billing policy: 'Ensure that you are using a valid payment method before changing your plan type or enabling subscriptions.' paymentMethodRequired=true is derived from these two statements; no page says it verbatim for R2 specifically. Egress is free (no egress meter)."
+  },
+  "fixture": false
+}

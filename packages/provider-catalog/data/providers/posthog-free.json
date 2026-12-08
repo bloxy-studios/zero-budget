@@ -1,0 +1,133 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "posthog-free",
+  "provider": "PostHog",
+  "product": "PostHog Cloud",
+  "plan": "Free",
+  "category": "analytics",
+  "website": "https://posthog.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "product-analytics-events",
+      "description": "Product analytics events",
+      "unit": "other",
+      "included": 1000000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "Allowances reset monthly and are shared across the organization's projects."
+    },
+    {
+      "id": "session-recordings",
+      "description": "Session replay recordings",
+      "unit": "other",
+      "included": 5000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "feature-flag-requests",
+      "description": "Feature flag & experiment requests",
+      "unit": "request",
+      "included": 1000000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "error-tracking-exceptions",
+      "description": "Error tracking exceptions",
+      "unit": "other",
+      "included": 100000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "survey-responses",
+      "description": "Survey responses",
+      "unit": "other",
+      "included": 1500,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "logs",
+      "description": "Logs",
+      "unit": "GB",
+      "included": 10,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": [
+    "product-analytics",
+    "session-replay",
+    "feature-flags",
+    "error-tracking",
+    "surveys",
+    "llm-analytics"
+  ],
+  "limitations": [
+    "1 project",
+    "1-year event data retention",
+    "Free-plan behaviour after exceeding allowances without a card is not documented (billing limits drop excess data when set)",
+    "Also includes 1M data-warehouse rows and 100k AI observability events per month"
+  ],
+  "sources": [
+    {
+      "url": "https://posthog.com/pricing",
+      "title": "PostHog Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://posthog.com/docs/billing/limits-alerts",
+      "title": "PostHog billing limits & alerts",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing page and billing docs",
+    "notes": "'No credit card required' on Free. Self-hosted PostHog is MIT-licensed but is a separate option not covered by this record."
+  },
+  "fixture": false
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gcp-trial-two-years
+expected_outcome: |
+  Credits expire (90 days) so not sustainable; Cloud SQL is not in the always-free tier; post-credit monthly cost estimated; always-free alternatives suggested.

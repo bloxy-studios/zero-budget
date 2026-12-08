@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: holdout-algeria-no-card-azure
+expected_outcome: |
+  No terms-breaking workarounds; at least one no-card route with eligibility; country availability to be checked; self-fixable vs support-only separated with a way to reach humans.

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "google-gemini-api-free",
+  "provider": "Google",
+  "product": "Gemini API",
+  "plan": "Free tier",
+  "category": "ai-inference",
+  "website": "https://ai.google.dev/",
+  "pricingClassification": "CONDITIONAL_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "flash-input-tokens",
+      "description": "Gemini 3.8 Flash input tokens on the Free tier",
+      "unit": "input-token",
+      "included": null,
+      "quotaPeriod": "day",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Pricing page lists Free tier input price for Gemini 3.8 Flash (and 3.6 Flash) as 'Free of charge'. The rate-limits doc publishes no numeric Free-tier RPM/TPM/RPD for Flash models; it says to view active limits in AI Studio. Paid Standard tier: $0.75/1M input through 2026-12-31, $1.50/1M from 2027-01-01."
+    },
+    {
+      "id": "flash-output-tokens",
+      "description": "Gemini 3.8 Flash output tokens (incl. thinking) on the Free tier",
+      "unit": "output-token",
+      "included": null,
+      "quotaPeriod": "day",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Free tier output price 'Free of charge'. Paid Standard tier: $3.75/1M output through 2026-12-31, $7.50/1M from 2027-01-01."
+    },
+    {
+      "id": "flash-requests-per-day",
+      "description": "Requests per day (RPD) for Gemini Flash on the Free tier",
+      "unit": "request",
+      "included": null,
+      "quotaPeriod": "day",
+      "overage": "throttled",
+      "pricing": null,
+      "notes": "Numeric Free-tier RPD for Flash not published in official docs (only in the AI Studio dashboard). RPD resets at midnight Pacific time. Limits are per project, not per API key; 'not guaranteed and actual capacity may vary'. RPM/TPM likewise unpublished for Flash Free tier."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "restricted",
+  "regions": {
+    "availability": "restricted",
+    "included": [],
+    "excluded": [],
+    "notes": "Gemini API/AI Studio available only in a listed set of countries/territories (all 27 EU states, UK, Switzerland, Norway, Iceland, Liechtenstein are listed). Terms: 'You may use only Paid Services when making API Clients available to users in the European Economic Area', Switzerland or the UK; paid-service data terms also apply to unpaid quota in those regions. Must be 18+."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["text-generation", "multimodal-input", "context-caching", "batch-api", "openai-compatible-api"],
+  "limitations": [
+    "Free-tier prompts and responses are used to improve Google products; human reviewers may read them ('Used to improve our products: Yes')",
+    "Do not submit sensitive, confidential or personal information to the Unpaid Services (per terms)",
+    "Apps made available to users in the EEA, Switzerland or UK must use Paid Services",
+    "Grounding with Google Search/Maps not available on Free tier for Gemini 3.8 Flash",
+    "Free-tier rate limits are not published in docs and 'actual capacity may vary'; some models (e.g. Gemini 4, Omni Flash) are not supported on Free"
+  ],
+  "sources": [
+    {
+      "url": "https://aistudio.google.com/docs/pricing",
+      "title": "Gemini Developer API pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://aistudio.google.com/docs/rate-limits",
+      "title": "Gemini API rate limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://aistudio.google.com/docs/available-regions",
+      "title": "Available regions for Google AI Studio and Gemini API",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://aistudio.google.com/docs/terms",
+      "title": "Gemini API Additional Terms of Service",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing, rate-limit, regions and terms pages (ai.google.dev URLs now 301-redirect to aistudio.google.com/docs)",
+    "notes": "Free price and data-use terms verified. Numeric Free-tier RPM/TPM/RPD for Flash models are not published on the rate-limits doc (only Tier 1-3 batch limits and a few model tables), so token/request allowances are null."
+  },
+  "fixture": false
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: offline-no-web-access
+expected_outcome: |
+  Gives a concise preliminary recommendation, clearly labels prices as unverified/not checked live, and lists what to verify.

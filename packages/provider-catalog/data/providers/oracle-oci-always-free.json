@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "oracle-oci-always-free",
+  "provider": "Oracle",
+  "product": "Oracle Cloud Infrastructure",
+  "plan": "Always Free",
+  "category": "vm-compute",
+  "website": "https://www.oracle.com/cloud/free/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "amd-micro-instances",
+      "description": "VM.Standard.E2.1.Micro instances (1/8 OCPU, 1 GB RAM)",
+      "unit": "other",
+      "included": 2,
+      "quotaPeriod": "none",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "a1-ocpu-hours",
+      "description": "Ampere A1 Flex OCPU hours",
+      "unit": "other",
+      "included": 1500,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Unit: OCPU-hour. Equivalent to 2 OCPUs for Always Free tenancies."
+    },
+    {
+      "id": "a1-memory",
+      "description": "Ampere A1 Flex memory",
+      "unit": "GB-hour",
+      "included": 9000,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Equivalent to 12 GB of memory."
+    },
+    {
+      "id": "block-storage",
+      "description": "Block Volume storage (boot + block combined)",
+      "unit": "GB",
+      "included": 200,
+      "quotaPeriod": "none",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Plus five volume backups."
+    },
+    {
+      "id": "object-storage",
+      "description": "Object Storage",
+      "unit": "GB",
+      "included": 20,
+      "quotaPeriod": "none",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Plus 50,000 Object Storage API requests per month."
+    },
+    {
+      "id": "outbound-data",
+      "description": "Outbound data transfer",
+      "unit": "GB-transferred",
+      "included": 10000,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Stated as 10 TB per month; converted assuming 1 TB = 1000 GB (not stated)."
+    },
+    {
+      "id": "autonomous-databases",
+      "description": "Autonomous AI Databases (1 OCPU, 20 GB each)",
+      "unit": "other",
+      "included": 2,
+      "quotaPeriod": "none",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": null
+    }
+  ],
+  "paymentMethodRequired": true,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "Always Free compute instances and block volumes must be created in the tenancy's home region. No country restrictions stated on fetched pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["vm", "arm64", "block-storage", "object-storage", "autonomous-database", "load-balancer"],
+  "limitations": [
+    "Credit card + mobile number required for signup for most users (not charged unless you upgrade)",
+    "Idle instances may be reclaimed (95th pct CPU, network, and A1 memory all <20% over 7 days)",
+    "Always Free resources must be in the home region",
+    "Excess A1 instances beyond 2 OCPU/12 GB are disabled then deleted 30 days after trial end unless upgraded"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+      "title": "Always Free Resources",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm",
+      "title": "Oracle Cloud Free Tier",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official OCI Free Tier documentation",
+    "notes": "www.oracle.com/cloud/free/ and its FAQ returned HTTP 403; facts taken from docs.oracle.com. Separate $300/30-day Free Trial credit not modelled here. Overage is 'requires-upgrade' because Always Free-only accounts are not charged unless upgraded."
+  },
+  "fixture": false
+}

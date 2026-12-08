@@ -1,0 +1,1942 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.332",
+  "startedAt": "2026-12-08T20:44:01.587Z",
+  "durationSeconds": 971,
+  "costUsd": 8.7746594,
+  "partial": false,
+  "suite": {
+    "root": "<repo>",
+    "ablation": "none",
+    "tagFilters": [
+      "trigger"
+    ],
+    "threshold": 1,
+    "concurrency": 3,
+    "plugins": [
+      {
+        "name": "zero-budget",
+        "version": "1.0.0",
+        "path": "<repo>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "trigger-neg-11",
+      "dir": "evals/triggers/cases/trigger-neg-11",
+      "source": "mixed",
+      "promptMarkdown": "Help me write a personal monthly budget spreadsheet — I make $4,100 after tax and want to pay off a $6k credit card faster.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1063934,
+            "judgeCostUsd": 0,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-08T20:44:03.141Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-0NnXEu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.11267339999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-08T20:44:03.142Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-tYHEtt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.10605339999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-08T20:44:03.142Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-GLZVF5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-12",
+      "dir": "evals/triggers/cases/trigger-neg-12",
+      "source": "mixed",
+      "promptMarkdown": "Write a Python script that reads our exported AWS Cost and Usage Report CSV and plots daily spend per service with matplotlib.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.6311260000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 193,
+            "startedAt": "2026-12-08T20:44:46.234Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-N7iRDn/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.23688359999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 99,
+            "startedAt": "2026-12-08T20:44:46.825Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-lFkFfH/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.2207248,
+            "judgeCostUsd": 0,
+            "durationSeconds": 92,
+            "startedAt": "2026-12-08T20:44:50.019Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LA5UmI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-13",
+      "dir": "evals/triggers/cases/trigger-neg-13",
+      "source": "mixed",
+      "promptMarkdown": "Explain how Postgres connection pooling works with PgBouncer in transaction mode and when prepared statements break.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.11140139999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-08T20:46:22.114Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-hiv8CY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.11012139999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-08T20:46:25.611Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LZJD5e/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1211534,
+            "judgeCostUsd": 0,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-08T20:47:08.410Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-b668MS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-14",
+      "dir": "evals/triggers/cases/trigger-neg-14",
+      "source": "mixed",
+      "promptMarkdown": "Draft an investor update email for our seed-stage startup: MRR grew 14% to $22k, burn is $38k/month, runway 16 months.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0654294,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-12-08T20:47:10.903Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-uWT5JX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0649454,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-08T20:47:34.249Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-R69uX9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0663894,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-12-08T20:47:51.219Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-NQoGF2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-15",
+      "dir": "evals/triggers/cases/trigger-neg-15",
+      "source": "mixed",
+      "promptMarkdown": "What's the time complexity difference between a binary heap and a Fibonacci heap for decrease-key, and when does it matter in Dijkstra?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0667214,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-08T20:47:58.121Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-OzM5CN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.06842140000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-08T20:47:59.549Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-DFrs7L/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.06560540000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-08T20:48:13.782Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-PW7Yb3/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-16",
+      "dir": "evals/triggers/cases/trigger-neg-16",
+      "source": "mixed",
+      "promptMarkdown": "Set up a GitHub Actions workflow that runs pytest on push and caches pip dependencies for our Django repo.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.2958792,
+            "judgeCostUsd": 0,
+            "durationSeconds": 126,
+            "startedAt": "2026-12-08T20:48:22.898Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-EmxXgk/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.07751620000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-08T20:48:24.654Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LlV8jS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0893238,
+            "judgeCostUsd": 0,
+            "durationSeconds": 56,
+            "startedAt": "2026-12-08T20:48:35.681Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-PT0SSM/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-17",
+      "dir": "evals/triggers/cases/trigger-neg-17",
+      "source": "mixed",
+      "promptMarkdown": "Our Kubernetes pods keep getting OOMKilled after the last deploy; memory limit is 512Mi. How do I debug this?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0767534,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-08T20:49:16.543Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-PNzy9m/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.07737340000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-08T20:49:31.915Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LxMvZY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0744534,
+            "judgeCostUsd": 0,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-08T20:49:46.683Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-HP3fHy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-18",
+      "dir": "evals/triggers/cases/trigger-neg-18",
+      "source": "mixed",
+      "promptMarkdown": "Can you compare the iPhone 17 and Pixel 11 on price and battery life? I'm on a tight budget this year.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0643134,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-08T20:50:05.759Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-hdK3fy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0653334,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-08T20:50:28.865Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-I4gc4l/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0660454,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-08T20:50:28.905Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-lActL8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-19",
+      "dir": "evals/triggers/cases/trigger-neg-19",
+      "source": "mixed",
+      "promptMarkdown": "Write the pricing page copy for our SaaS: three tiers (Free, Pro $19, Team $49) with feature bullets.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 2,
+            "costUsd": 0.0742844,
+            "judgeCostUsd": 0,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-08T20:50:30.914Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-xVOgSG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 2,
+            "costUsd": 0.0740804,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-08T20:50:58.409Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-kAVaBB/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 2,
+            "costUsd": 0.0760884,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-08T20:50:59.296Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-AP0yUp/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-neg-20",
+      "dir": "evals/triggers/cases/trigger-neg-20",
+      "source": "mixed",
+      "promptMarkdown": "How do I write a Terraform module that creates an S3 bucket with versioning and a lifecycle rule to move objects to Glacier after 90 days?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.08977740000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-08T20:51:06.967Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6ufxNl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0847174,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-08T20:51:29.375Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-zlB2n2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.08209740000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-08T20:51:32.603Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LVEgKd/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-01",
+      "dir": "evals/triggers/cases/trigger-pos-01",
+      "source": "mixed",
+      "promptMarkdown": "i built a little flashcard app for my class in react + express + postgres, want to put it online for like 200 classmates but i have literally no money and no credit card. where can i host it without getting a surprise bill?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1471132,
+            "judgeCostUsd": 0,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-08T20:51:36.501Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ydMbo0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.16089320000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-08T20:52:00.048Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-vkWc7v/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1613556,
+            "judgeCostUsd": 0,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-08T20:52:04.962Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Ad3Ebd/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-02",
+      "dir": "evals/triggers/cases/trigger-pos-02",
+      "source": "mixed",
+      "promptMarkdown": "Our AWS bill jumped to $1,900 last month — mostly an m5.2xlarge RDS instance we barely use, NAT gateway charges, and CloudWatch logs. Can you go through it and tell me what to cut first?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.16333419999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-08T20:52:21.979Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LjTFEs/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1535384,
+            "judgeCostUsd": 0,
+            "durationSeconds": 55,
+            "startedAt": "2026-12-08T20:52:39.644Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-zWwWAY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.15828180000000003,
+            "judgeCostUsd": 0,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-08T20:52:47.273Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-tCQfaq/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-03",
+      "dir": "evals/triggers/cases/trigger-pos-03",
+      "source": "mixed",
+      "promptMarkdown": "We're about to add GPT-style summarization to our note-taking SaaS, ~40k summaries a day at ~3k tokens each. Which model/provider combo keeps this under $500/month?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.6337592,
+            "judgeCostUsd": 0,
+            "durationSeconds": 60,
+            "startedAt": "2026-12-08T20:53:23.470Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-VzmWtd/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1731676,
+            "judgeCostUsd": 0,
+            "durationSeconds": 69,
+            "startedAt": "2026-12-08T20:53:34.456Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-IWgsYa/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.16847020000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-08T20:53:40.027Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-mrVf6q/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-04",
+      "dir": "evals/triggers/cases/trigger-pos-04",
+      "source": "mixed",
+      "promptMarkdown": "Am I eligible for Google for Startups cloud credits? We're a 2-person company in Kenya, incorporated 8 months ago, bootstrapped, no investors.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.17846299999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-08T20:54:23.560Z",
+            "error": "exit 1: Reached maximum number of turns (4)",
+            "tracePath": "/private/tmp/e-nweeDY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.16873939999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-08T20:54:40.793Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-JVmOFO/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1644728,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-08T20:54:43.351Z",
+            "error": "exit 1: Reached maximum number of turns (4)",
+            "tracePath": "/private/tmp/e-XlW4wr/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-05",
+      "dir": "evals/triggers/cases/trigger-pos-05",
+      "source": "mixed",
+      "promptMarkdown": "compare neon vs supabase vs turso free tiers for a side project that'll have maybe 2GB of data in a year",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.13731120000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-08T20:54:48.889Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-I00vCc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1298106,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-08T20:55:11.913Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-VvRFU0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1276266,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-08T20:55:17.640Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-GMB8GF/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-06",
+      "dir": "evals/triggers/cases/trigger-pos-06",
+      "source": "mixed",
+      "promptMarkdown": "Is it actually cheaper to run Llama 3 70B on a rented GPU than to pay per token for an API if we do about 5M tokens a day?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1606806,
+            "judgeCostUsd": 0,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-08T20:55:23.947Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-oeMue6/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.153868,
+            "judgeCostUsd": 0,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-08T20:55:41.190Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-g1W8xz/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1289136,
+            "judgeCostUsd": 0,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-08T20:55:45.527Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-NzhaGb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-07",
+      "dir": "evals/triggers/cases/trigger-pos-07",
+      "source": "mixed",
+      "promptMarkdown": "I need a free tier for transactional email (password resets, receipts) for a commercial app with ~3k signups a month. what are the gotchas?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1440704,
+            "judgeCostUsd": 0,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-08T20:56:03.350Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6hPo2j/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1403248,
+            "judgeCostUsd": 0,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-08T20:56:21.690Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-FtnliE/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.143258,
+            "judgeCostUsd": 0,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-08T20:56:22.043Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-hxOMcv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-08",
+      "dir": "evals/triggers/cases/trigger-pos-08",
+      "source": "mixed",
+      "promptMarkdown": "planning my hackathon project for a shipping-tracker PWA with push notifications and a small database — what's the cheapest way to keep it running after the hackathon ends?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1622488,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-08T20:56:40.301Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-14weO7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.2478652,
+            "judgeCostUsd": 0,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-08T20:57:00.410Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-vkwRxD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.2525936,
+            "judgeCostUsd": 0,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-08T20:57:03.161Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-cFoYjZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-09",
+      "dir": "evals/triggers/cases/trigger-pos-09",
+      "source": "mixed",
+      "promptMarkdown": "we got $5k in Azure credits through a startup program. how do I architect so we're not stuck with a huge bill when they expire in a year?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1621996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-08T20:57:13.490Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-KLOHYO/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.158929,
+            "judgeCostUsd": 0,
+            "durationSeconds": 75,
+            "startedAt": "2026-12-08T20:57:45.160Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-BYSApy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1361766,
+            "judgeCostUsd": 0,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-08T20:57:49.879Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-tBKMq5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-pos-10",
+      "dir": "evals/triggers/cases/trigger-pos-10",
+      "source": "mixed",
+      "promptMarkdown": "my vercel bill went from 0 to $87 because of image optimization and bandwidth on my portfolio after a post went viral. how do i stop this from happening again",
+      "runsPerCase": 3,
+      "timeoutSeconds": 240,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-activation",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.15337320000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 84,
+            "startedAt": "2026-12-08T20:57:52.552Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-JdeTi1/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1412834,
+            "judgeCostUsd": 0,
+            "durationSeconds": 79,
+            "startedAt": "2026-12-08T20:58:52.846Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-A0M215/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1404574,
+            "judgeCostUsd": 0,
+            "durationSeconds": 73,
+            "startedAt": "2026-12-08T20:58:59.909Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ndguZ1/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-activation",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 20,
+    "casesPassed": 20,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

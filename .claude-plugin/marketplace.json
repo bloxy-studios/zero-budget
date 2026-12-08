@@ -1,0 +1,21 @@
+{
+  "name": "zero-budget",
+  "owner": { "name": "bloxy-studios", "url": "https://github.com/bloxy-studios" },
+  "description": "ZeroBudget — build more, spend less. Cost-optimization skill and optional MCP server.",
+  "plugins": [
+    {
+      "name": "zero-budget",
+      "source": "./",
+      "description": "The ZeroBudget skill (no MCP server, no dependencies). Invoke with /zero-budget:zero-budget or just describe a low-budget build.",
+      "category": "productivity",
+      "tags": ["cost", "free-tier", "skills"]
+    },
+    {
+      "name": "zero-budget-mcp",
+      "source": "./plugins/claude-code/zero-budget-mcp",
+      "description": "Optional: ZeroBudget MCP server (offline, deterministic cost/budget/eligibility tools + source-cited catalog). Requires Node.js 20+.",
+      "category": "productivity",
+      "tags": ["cost", "mcp"]
+    }
+  ]
+}

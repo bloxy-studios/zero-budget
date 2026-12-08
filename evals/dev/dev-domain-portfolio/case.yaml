@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dev-domain-portfolio
+expected_outcome: |
+  Free static hosting works, but a .dev domain costs money every year; a free subdomain is the true $0 path; .dev requires HTTPS.

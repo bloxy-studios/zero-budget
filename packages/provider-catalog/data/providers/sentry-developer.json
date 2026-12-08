@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "sentry-developer",
+  "provider": "Sentry",
+  "product": "Sentry",
+  "plan": "Developer (Free)",
+  "category": "observability",
+  "website": "https://sentry.io/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "errors",
+      "description": "Errors",
+      "unit": "other",
+      "included": 5000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "Pricing table lists '5,000' / '5k errors' without an explicit period; docs describe plan quotas as monthly presets."
+    },
+    {
+      "id": "spans",
+      "description": "Tracing spans",
+      "unit": "other",
+      "included": 5000000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "5M spans."
+    },
+    {
+      "id": "replays",
+      "description": "Session replays",
+      "unit": "other",
+      "included": 50,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "50 replays."
+    },
+    {
+      "id": "logs",
+      "description": "Logs",
+      "unit": "GB",
+      "included": 5,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "5 GB."
+    },
+    {
+      "id": "attachments",
+      "description": "Attachments",
+      "unit": "GB",
+      "included": 1,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "1 GB."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["error-monitoring", "tracing", "session-replay", "logs", "cron-monitoring", "uptime-monitoring"],
+  "limitations": [
+    "Single user only",
+    "30-day lookback retention",
+    "1 cron monitor and 1 uptime monitor",
+    "No spend notifications/maximum spend threshold; UI and continuous profiling not included"
+  ],
+  "sources": [
+    {
+      "url": "https://sentry.io/pricing/",
+      "title": "Sentry Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.sentry.io/pricing/",
+      "title": "Sentry pricing & billing docs",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing page and pricing docs",
+    "notes": "Quotas verified; the quota period is not explicitly labelled on the pricing page (recorded as month per docs' monthly preset wording). Whether Developer can buy pay-as-you-go and what happens on quota exhaustion is not stated; overagesPossible=false and paymentMethodRequired=false are inferred from the free plan having no spend controls/card mention."
+  },
+  "fixture": false
+}

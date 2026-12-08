@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "cloudflare-d1-free",
+  "provider": "Cloudflare",
+  "product": "D1",
+  "plan": "Workers Free",
+  "category": "database-sqlite",
+  "website": "https://developers.cloudflare.com/d1/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "rows-read",
+      "description": "Rows read",
+      "unit": "row-read",
+      "included": 5000000,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Resets at 00:00 UTC. When the daily limit is hit, queries against D1 fail with errors until reset or upgrade."
+    },
+    {
+      "id": "rows-written",
+      "description": "Rows written",
+      "unit": "row-written",
+      "included": 100000,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Resets at 00:00 UTC."
+    },
+    {
+      "id": "storage",
+      "description": "Total storage across databases",
+      "unit": "GB",
+      "included": 5,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "5 GB per account; 500 MB max per database; 10 databases. Once reached, inserts and schema changes are blocked until data is deleted."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["sqlite", "workers-binding", "time-travel", "http-api"],
+  "limitations": [
+    "500 MB maximum per database on Free",
+    "10 databases per account on Free",
+    "Queries fail for the rest of the UTC day once daily read/write limits are hit",
+    "Time Travel restore window is 7 days on Free"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "title": "D1 pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/d1/platform/limits/",
+      "title": "D1 limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official D1 pricing and limits docs",
+    "notes": null
+  },
+  "fixture": false
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: infeasible-realtime-game
+expected_outcome: |
+  States plainly that $0 is not feasible at this scale and why, and gives the cheapest realistic path with a rough cost.

@@ -1,0 +1,22 @@
+name: Agent compatibility problem
+description: Installing or running ZeroBudget fails in an agent/tool.
+title: 'compat: <agent> — <summary>'
+labels: [compatibility]
+body:
+  - type: input
+    id: agent
+    attributes: { label: Agent and version }
+    validations: { required: true }
+  - type: dropdown
+    id: method
+    attributes:
+      {
+        label: Install method,
+        options:
+          [npx skills add, Claude Code plugin, Codex/OpenAI plugin, Cursor plugin, manual copy, MCP server, other],
+      }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: Steps and error output }
+    validations: { required: true }

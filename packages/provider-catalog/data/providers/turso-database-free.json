@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "turso-database-free",
+  "provider": "Turso",
+  "product": "Database",
+  "plan": "Free",
+  "category": "database-sqlite",
+  "website": "https://turso.tech/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "storage",
+      "description": "Total storage",
+      "unit": "GB",
+      "included": 5,
+      "quotaPeriod": "none",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "rows-read",
+      "description": "Rows read",
+      "unit": "row-read",
+      "included": 500000000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "rows-written",
+      "description": "Rows written",
+      "unit": "row-written",
+      "included": 10000000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "syncs",
+      "description": "Embedded syncs",
+      "unit": "GB-transferred",
+      "included": 3,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["sqlite", "libsql", "embedded-replicas", "branching", "point-in-time-restore"],
+  "limitations": ["Up to 100 databases", "Point-in-time restore limited to 1 day", "Community support only"],
+  "sources": [
+    {
+      "url": "https://turso.tech/pricing",
+      "title": "Turso pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.turso.tech/help/usage-and-billing",
+      "title": "Usage and billing",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Turso pricing page and billing docs",
+    "notes": "Behaviour when Free limits are exceeded is not stated: FAQ answers did not render and the usage-and-billing doc only covers legacy Starter/Scaler plans (which return BLOCKED). Free lists no overage rates, so overagesPossible=false. 'Start free, no credit card required' is stated on the pricing page."
+  },
+  "fixture": false
+}

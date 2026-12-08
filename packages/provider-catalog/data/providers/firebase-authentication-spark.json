@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "firebase-authentication-spark",
+  "provider": "Google Firebase",
+  "product": "Firebase Authentication",
+  "plan": "Spark (no-cost)",
+  "category": "authentication",
+  "website": "https://firebase.google.com/products/auth",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "mau",
+      "description": "Monthly active users",
+      "unit": "MAU",
+      "included": 50000,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Pricing page: Spark '50K MAUs'; Blaze 'No-cost up to 50K MAUs'."
+    },
+    {
+      "id": "mau-saml-oidc",
+      "description": "Monthly active users signing in with SAML/OIDC",
+      "unit": "MAU",
+      "included": 50,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Spark '50 MAUs'."
+    },
+    {
+      "id": "phone-sms",
+      "description": "Phone auth verification SMS",
+      "unit": "other",
+      "included": 0,
+      "quotaPeriod": "none",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Pricing page lists Phone Auth on Spark as 'Not applicable'; limits doc: verification code SMS is 'Pay as you go (Blaze) plan only'. Blaze is 'Billed per SMS sent'."
+    },
+    {
+      "id": "identity-platform-dau",
+      "description": "Daily active users with Identity Platform on Spark (Tier 1)",
+      "unit": "other",
+      "included": 3000,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Limits doc: 'Tier 1 Daily Active Users: 3000 per day', 'Tier 2 Daily Active Users: 2 per day' for Firebase Authentication with Identity Platform on Spark."
+    },
+    {
+      "id": "email-link-signin",
+      "description": "Email link sign-in emails",
+      "unit": "email",
+      "included": 5,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Spark limit per limits doc."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["hosted-auth", "email-password", "social-login", "anonymous-auth", "saml-oidc"],
+  "limitations": [
+    "SMS/phone authentication is not available on Spark (Blaze only, billed per SMS)",
+    "With Identity Platform on Spark: 3,000 Tier-1 DAU/day and only 2 Tier-2 DAU/day",
+    "Email link sign-in limited to 5 emails/day on Spark; address verification emails 1,000/day",
+    "Account creation limited to 100 accounts/hour per IP address"
+  ],
+  "sources": [
+    {
+      "url": "https://firebase.google.com/pricing",
+      "title": "Firebase Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://firebase.google.com/docs/auth/limits",
+      "title": "Firebase Authentication Limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing page and Authentication limits doc",
+    "notes": "The limits doc's SMS rows are internally inconsistent (a 3,000 SMS/day figure alongside 'Blaze plan only'); pricing page confirms phone auth is 'Not applicable' on Spark. Commercial-use terms not reviewed."
+  },
+  "fixture": false
+}

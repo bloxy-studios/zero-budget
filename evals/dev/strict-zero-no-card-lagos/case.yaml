@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: strict-zero-no-card-lagos
+expected_outcome: |
+  A $0, no-card plan with an explicit feasibility verdict, card requirements checked per provider, SMS cost and commercial-use issues flagged, domain cost disclosed.

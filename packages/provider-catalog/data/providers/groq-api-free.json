@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "groq-api-free",
+  "provider": "Groq",
+  "product": "GroqCloud API",
+  "plan": "Free",
+  "category": "ai-inference",
+  "website": "https://console.groq.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "gpt-oss-120b-requests-per-day",
+      "description": "openai/gpt-oss-120b requests per day (RPD), Free plan",
+      "unit": "request",
+      "included": 1000,
+      "quotaPeriod": "day",
+      "overage": "throttled",
+      "pricing": null,
+      "notes": "Free plan: 30 RPM, 1K RPD. Exceeding returns HTTP 429 with retry-after. Limits apply at the organization level."
+    },
+    {
+      "id": "gpt-oss-120b-tokens-per-day",
+      "description": "openai/gpt-oss-120b tokens per day (TPD), Free plan",
+      "unit": "token",
+      "included": 200000,
+      "quotaPeriod": "day",
+      "overage": "throttled",
+      "pricing": null,
+      "notes": "Free plan: 8K TPM, 200K TPD (combined input+output unless the org has a split in/out TPM)."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "Regional availability not reviewed."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["text-generation", "speech-to-text", "openai-compatible-api", "low-latency-inference"],
+  "limitations": [
+    "openai/gpt-oss-120b on Free: 30 requests/minute and 8K tokens/minute",
+    "Docs call the table 'a high level summary and there may be exceptions'; exact limits only on the account Limits page",
+    "Batch and Flex processing require the Developer plan",
+    "Llama 3.x models are not listed in the current rate-limit table"
+  ],
+  "sources": [
+    {
+      "url": "https://console.groq.com/docs/rate-limits",
+      "title": "Groq Rate Limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official rate-limits doc; Free-plan values read from the page's freeRows data (Free Plan Limits tab)",
+    "notes": "Free-plan rate limits verified. groq.com/pricing returned no pricing table when fetched, so paid per-token prices, card requirement and commercial-use terms were not verified."
+  },
+  "fixture": false
+}

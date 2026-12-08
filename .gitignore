@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+zero-budget-workspace/
+evals/runs/tmp/
+.vitest-cache/
+evals/results/*/

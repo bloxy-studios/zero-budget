@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "cloudflare-for-startups",
+  "provider": "Cloudflare",
+  "program": "Cloudflare for Startups",
+  "category": "startup-credits",
+  "website": "https://www.cloudflare.com/forstartups/",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": 365,
+    "description": "Up to $350k in credits by tier: Tier 3 $10k (bootstrapped or self-funded, under $1M raised, no minimum funding required); Tier 2 $100k (under $5M raised, funded by an affiliated partner); Tier 1 $350k ($5M+ raised, funded by an affiliated partner). Credits cover usage-based services (Workers, Workers for Platforms, Durable Objects, Workflows, KV, D1, Queues, Vectorize, R2 (capped), Pages, Images, Stream, Cache Reserve, Argo Smart Routing). Valid for one year or until fully consumed, whichever comes first."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://www.cloudflare.com/lp/startups",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "companyAgeMonths",
+      "operator": "lte",
+      "value": 120,
+      "description": "Company was incorporated no more than 10 years ago.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "isIncorporated",
+      "operator": "eq",
+      "value": true,
+      "description": "Page measures age from incorporation ('Your company was incorporated no more than 10 years ago').",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Funding criterion as published: heading 'Funded up to Series B' with body text 'Funded within the last 12 months'. Tier 3 separately lists 'Bootstrapped or self-funded' and 'Under $1M raised'. How the 12-month wording applies to bootstrapped startups is not explained.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Tier-specific funding: Tier 3 ($10k) bootstrapped/self-funded and under $1M raised; Tier 2 ($100k) under $5M raised AND funded by an affiliated partner; Tier 1 ($350k) $5M+ raised AND funded by an affiliated partner.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be actively developing a technology product.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "hasWebsite",
+      "operator": "eq",
+      "value": true,
+      "description": "Must have a valid, publicly accessible live website that Cloudflare can verify.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must have a public social media presence (active on LinkedIn, X/Twitter, or GitHub).",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "priorCreditsReceived",
+      "operator": "eq",
+      "value": false,
+      "description": "Must not have previously been approved into the program (first-time applicants only; one-time opportunity per startup).",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "hasBusinessEmail",
+      "operator": "eq",
+      "value": true,
+      "description": "For-profit business with a business email matching the company domain; no personal email addresses.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Not open to educational institutions, personal blogs, consultancies, service-based agencies, MSPs, or resellers; the Startup Plan may not be used by existing enterprise customers.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    },
+    {
+      "field": "hasPaymentMethod",
+      "operator": "eq",
+      "value": true,
+      "description": "Must create a Cloudflare account and upload a valid payment method on file.",
+      "source": "https://www.cloudflare.com/forstartups/"
+    }
+  ],
+  "paymentMethodRequired": true,
+  "limitations": [
+    "Credits valid one year or until consumed, whichever comes first; no extensions",
+    "Upon credit expiration Cloudflare bills the card on file unless a prepaid contract is signed; overages are billed automatically",
+    "R2 covered only up to $2,500 (Tier 3) / $5,000 (Tier 2) / $10,000 (Tier 1)",
+    "PlanetScale covered only up to $2,500 (Tier 3) / $10,000 (Tier 2) / $50,000 (Tier 1)",
+    "Workers AI not covered by credits for incoming startups effective Dec 1 (year not stated on page)",
+    "AI Gateway and Registrar fees not covered",
+    "Premium network services (Magic Transit, Enterprise Spectrum, Dedicated IPs, China Network) excluded",
+    "One-time per startup; credits non-transferable, nonrefundable, non-redeemable for cash",
+    "Startup Plan has no SLA; tier upgrades are case-by-case and do not extend expiry",
+    "Cloudflare may use the company's name and logo in marketing materials"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cloudflare.com/forstartups/",
+      "title": "Cloudflare for Startups (tiers, eligibility, FAQ, terms)",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Cloudflare for Startups page including FAQ and program terms (HTML read directly)",
+    "notes": "Amounts, validity, and terms verified. Marked partially-verified because the general 'Funded within the last 12 months' criterion is ambiguous for bootstrapped Tier 3 applicants. The application page (/lp/startups) returned HTTP 403 to automated fetches and was not read. creditAmount null because it varies by tier."
+  },
+  "fixture": false
+}

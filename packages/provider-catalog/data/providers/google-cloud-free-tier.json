@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "google-cloud-free-tier",
+  "provider": "Google Cloud",
+  "product": "Free Tier",
+  "plan": "Always Free",
+  "category": "vm-compute",
+  "website": "https://cloud.google.com/free",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "e2-micro-hours",
+      "description": "Compute Engine e2-micro VM hours (us-west1, us-central1, us-east1)",
+      "unit": "hour",
+      "included": null,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": null,
+      "notes": "Free up to the total hours in the current month across all e2-micro instances in eligible regions (one instance's worth). Overage billed at standard Compute Engine rates on Paid billing accounts (not modelled)."
+    },
+    {
+      "id": "persistent-disk",
+      "description": "Standard persistent disk",
+      "unit": "GB-month",
+      "included": 30,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": null,
+      "notes": "Overage price not modelled."
+    },
+    {
+      "id": "compute-egress",
+      "description": "Compute Engine outbound data transfer from North America",
+      "unit": "GB-transferred",
+      "included": 1,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": null,
+      "notes": "Excludes China and Australia destinations. Overage price not modelled."
+    },
+    {
+      "id": "cloud-storage",
+      "description": "Cloud Storage regional storage (US regions only)",
+      "unit": "GB-month",
+      "included": 5,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": null,
+      "notes": "us-east1, us-west1, us-central1 combined; 5,000 Class A and 50,000 Class B ops/month; 100 GB egress from North America. Overage price not modelled (pricing page could not be extracted)."
+    },
+    {
+      "id": "cloud-run-requests",
+      "description": "Cloud Run requests (request-based billing)",
+      "unit": "request",
+      "included": 2000000,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1000000,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.4
+          }
+        ]
+      },
+      "notes": "Free tier aggregated across projects per billing account."
+    },
+    {
+      "id": "cloud-run-vcpu",
+      "description": "Cloud Run active vCPU-seconds",
+      "unit": "second",
+      "included": 180000,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 2.4e-5
+          }
+        ]
+      },
+      "notes": "Unit: vCPU-second."
+    },
+    {
+      "id": "cloud-run-memory",
+      "description": "Cloud Run active memory GiB-seconds",
+      "unit": "second",
+      "included": 360000,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 2.5e-6
+          }
+        ]
+      },
+      "notes": "Unit: GiB-second."
+    }
+  ],
+  "paymentMethodRequired": true,
+  "overagesPossible": true,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "e2-micro free only in us-west1, us-central1, us-east1; Cloud Storage free only in US regions. Some countries may require bank account verification. No country exclusions stated."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["vm", "containers", "serverless", "object-storage"],
+  "limitations": [
+    "Requires a Cloud Billing account (payment method); usage beyond limits is billed on Paid accounts",
+    "Free e2-micro only in three US regions; GPUs/TPUs excluded",
+    "Free Trial ($300, 90 days) ends by closing the billing account unless upgraded; resources deleted after 30-day grace",
+    "Limits are per billing account and do not roll over"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+      "title": "Google Cloud Free Program",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://cloud.google.com/run/pricing",
+      "title": "Cloud Run pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Google Cloud free-program docs and Cloud Run pricing",
+    "notes": "Overage pricing modelled only for Cloud Run (Default/Tier 1 rates); Compute Engine and Cloud Storage overage rates are regional and not modelled. The Cloud Storage pricing page content could not be extracted."
+  },
+  "fixture": false
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "azure-for-students",
+  "provider": "Microsoft",
+  "program": "Azure for Students",
+  "category": "student-program",
+  "website": "https://azure.microsoft.com/en-us/free/students",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": 100,
+    "currency": "USD",
+    "validityDays": 365,
+    "description": "$100 in Azure credits to be used within the first 12 months, no credit card required; plus free monthly amounts of 20+ popular services for 12 months (new Azure customers only) and 65+ always-free services."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://azure.microsoft.com/en-us/free/students",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "studentAgeYears",
+      "operator": "gte",
+      "value": 18,
+      "description": "Must affirm being age 18 or older.",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/"
+    },
+    {
+      "field": "isStudent",
+      "operator": "eq",
+      "value": true,
+      "description": "Must be a full-time student at an accredited, degree-granting two-year or four-year educational institution.",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Full-time enrollment at an accredited, degree-granting two- or four-year institution is required (part-time students and MOOC/for-profit training participants are not covered).",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must verify academic status through the organization's (school) email address.",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Available only in countries where Azure is commercially available (140+ countries; list not enumerated on the offer page).",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/"
+    }
+  ],
+  "paymentMethodRequired": false,
+  "limitations": [
+    "Credits must be used within the first 12 months; unused credits do not carry over",
+    "If credits are exhausted the subscription is disabled (no automatic billing); upgrade to Pay-As-You-Go requires contacting Azure Support",
+    "Limited to one Azure for Students subscription per eligible customer",
+    "Not available for use in MOOCs or other for-profit professional training",
+    "Credits cannot be used to purchase Azure support plans and certain other products",
+    "12-month free service amounts apply to new Azure customers only",
+    "Microsoft may terminate the offer at its sole discretion"
+  ],
+  "sources": [
+    {
+      "url": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/",
+      "title": "Azure for Students offer details",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://azure.microsoft.com/en-us/free/students",
+      "title": "Azure for Students",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Azure for Students landing page and offer details (MS-AZR-0170P)",
+    "notes": "Landing page says the subscription can be renewed annually while a student; the offer-details page does not describe renewal. A separate 'Azure for Students Starter' option is mentioned but not recorded here. GitHub Student Developer Pack lists a separate Azure offer for ages 13-17."
+  },
+  "fixture": false
+}

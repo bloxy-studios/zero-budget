@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "ollama-self-hosted",
+  "provider": "Ollama",
+  "product": "Ollama",
+  "plan": "Self-hosted (open source)",
+  "category": "ai-inference",
+  "website": "https://ollama.com/",
+  "pricingClassification": "OPEN_SOURCE_SELF_HOSTED",
+  "currency": null,
+  "fixedCharges": [],
+  "meters": [],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "allowed",
+  "regions": {
+    "availability": "global",
+    "included": [],
+    "excluded": [],
+    "notes": "Runs on your own hardware."
+  },
+  "license": {
+    "spdx": "MIT",
+    "notes": "MIT License, Copyright (c) Ollama (github.com/ollama/ollama LICENSE). Individual model weights carry their own licenses."
+  },
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["local-inference", "openai-compatible-api", "model-library", "offline"],
+  "limitations": [
+    "Not free to operate: you pay for your own hardware (GPU/RAM), electricity and hosting",
+    "Throughput and model size are bounded by local hardware",
+    "Ollama's cloud models are separate and billed per token ('Pay as you go' $0 plan includes no cloud usage)",
+    "Model weights have separate licenses that may restrict use"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+      "title": "ollama/ollama LICENSE",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://ollama.com/pricing",
+      "title": "Ollama Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official repository LICENSE and pricing page",
+    "notes": "Pricing page: 'Running models on your own hardware is always unlimited.' commercialUse 'allowed' per MIT license for the software."
+  },
+  "fixture": false
+}

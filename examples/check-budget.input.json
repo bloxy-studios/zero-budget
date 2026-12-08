@@ -1,0 +1,54 @@
+{
+  "currency": "USD",
+  "budget": {
+    "monthly": 0,
+    "oneTime": 0
+  },
+  "constraints": {
+    "commercial": true,
+    "hasPaymentMethod": false
+  },
+  "lineItems": [
+    {
+      "id": "frontend",
+      "label": "Static frontend",
+      "planId": "cloudflare-pages-free",
+      "usage": {
+        "builds": 60,
+        "functions-requests": 0
+      }
+    },
+    {
+      "id": "api",
+      "label": "API",
+      "planId": "cloudflare-workers-free",
+      "usage": {
+        "requests": 1500000
+      },
+      "peakDayFactor": 3
+    },
+    {
+      "id": "db",
+      "label": "Postgres",
+      "planId": "neon-postgres-free",
+      "usage": {
+        "compute": 40,
+        "storage": 0.3,
+        "egress": 2
+      }
+    },
+    {
+      "id": "domain",
+      "label": "Custom domain (optional)",
+      "essential": false,
+      "recurringCosts": [
+        {
+          "amount": 10.46,
+          "currency": "USD",
+          "description": "example .com renewal (UNVERIFIED placeholder)",
+          "interval": "year"
+        }
+      ]
+    }
+  ]
+}

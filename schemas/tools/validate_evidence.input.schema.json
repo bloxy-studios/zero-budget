@@ -1,0 +1,141 @@
+{
+  "$id": "https://raw.githubusercontent.com/bloxy-studios/zero-budget/main/schemas/tools/validate_evidence.input.schema.json",
+  "title": "validate_evidence input",
+  "description": "Validate the structure of pricing evidence: official-looking https source, real verification date (not future), freshness against a max age, required pricing fields, non-authoritative sources (blogs/forums/aggregators), and absolute \"forever free\" wording. Can also validate the sources of catalog records by id. Optional checkUrls tests reachability only when the server operator enabled network checks. Passing validation does NOT prove the pricing claim is true.",
+  "x-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "items": {
+      "default": [],
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "providerWebsite": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "sourceUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": [
+              "pricing",
+              "docs",
+              "terms",
+              "eligibility",
+              "announcement"
+            ]
+          },
+          "retrievedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "RECURRING_FREE",
+              "FREE_TRIAL",
+              "CREDIT_BASED",
+              "OPEN_SOURCE_SELF_HOSTED",
+              "CONDITIONAL_FREE",
+              "PAID",
+              "UNVERIFIED",
+              "DISCONTINUED"
+            ]
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "includedQuota": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "quotaPeriod": {
+            "type": "string",
+            "enum": [
+              "day",
+              "month",
+              "year",
+              "lifetime",
+              "none"
+            ]
+          },
+          "overageBehavior": {
+            "type": "string",
+            "enum": [
+              "billed",
+              "blocked",
+              "throttled",
+              "requires-upgrade",
+              "unknown"
+            ]
+          },
+          "paymentMethodRequired": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "commercialUse": {
+            "type": "string",
+            "enum": [
+              "allowed",
+              "prohibited",
+              "restricted",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "claim"
+        ]
+      }
+    },
+    "catalogIds": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      }
+    },
+    "asOf": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "maxAgeDays": {
+      "default": 90,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "checkUrls": {
+      "default": false,
+      "type": "boolean"
+    }
+  }
+}

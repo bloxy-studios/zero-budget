@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "grafana-cloud-free",
+  "provider": "Grafana Labs",
+  "product": "Grafana Cloud",
+  "plan": "Free",
+  "category": "observability",
+  "website": "https://grafana.com/products/cloud/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "metrics-active-series",
+      "description": "Metrics active series",
+      "unit": "other",
+      "included": 10000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "10k active series per month."
+    },
+    {
+      "id": "logs",
+      "description": "Logs ingested",
+      "unit": "GB",
+      "included": 50,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "traces",
+      "description": "Traces ingested",
+      "unit": "GB",
+      "included": 50,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "profiles",
+      "description": "Profiles ingested",
+      "unit": "GB",
+      "included": 50,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "k6-vuh",
+      "description": "k6 virtual user hours",
+      "unit": "hour",
+      "included": 500,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "synthetic-api-tests",
+      "description": "Synthetic monitoring API test executions",
+      "unit": "request",
+      "included": 100000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "Plus 10k browser test executions/month."
+    },
+    {
+      "id": "frontend-sessions",
+      "description": "Frontend Observability sessions",
+      "unit": "other",
+      "included": 50000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "Plus 10k replay sessions/month."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["metrics", "logs", "traces", "profiles", "dashboards", "synthetic-monitoring", "load-testing"],
+  "limitations": [
+    "14-day retention for metrics, logs, traces, profiles and k6 tests",
+    "3 active Grafana visualization users, 3 IRM users, 3 AI Assistant users per month",
+    "Dashboards/folders hard-limited at defaults on Free stacks; oldest annotations deleted past 50,000",
+    "Behaviour when ingest exceeds free limits is not documented; Pro (from $19/month + usage) needed for more"
+  ],
+  "sources": [
+    {
+      "url": "https://grafana.com/pricing/",
+      "title": "Grafana Cloud Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://grafana.com/docs/grafana-cloud/cost-management-and-billing/understand-your-invoice/usage-limits/",
+      "title": "Grafana Cloud usage limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing page and usage-limits doc",
+    "notes": "Pricing page states 'No credit card required'. Overage behaviour for data ingestion on Free is not stated."
+  },
+  "fixture": false
+}

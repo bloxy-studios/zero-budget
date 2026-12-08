@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "upstash-redis-free",
+  "provider": "Upstash",
+  "product": "Redis",
+  "plan": "Free",
+  "category": "cache-kv",
+  "website": "https://upstash.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "commands",
+      "description": "Commands",
+      "unit": "request",
+      "included": 500000,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    },
+    {
+      "id": "data-size",
+      "description": "Data size",
+      "unit": "GB",
+      "included": 0.25,
+      "quotaPeriod": "none",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "250 MB per FAQ; comparison table says 256 MB."
+    },
+    {
+      "id": "bandwidth",
+      "description": "Bandwidth",
+      "unit": "GB-transferred",
+      "included": 10,
+      "quotaPeriod": "month",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": null
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["redis", "serverless-redis", "rest-api", "global-replication"],
+  "limitations": ["1 free database per account", "500K commands/month and 250 MB data", "10 MB max request size"],
+  "sources": [
+    {
+      "url": "https://upstash.com/pricing/redis",
+      "title": "Upstash Redis pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://upstash.com/docs/redis/overall/pricing",
+      "title": "Upstash Redis pricing docs",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Upstash pricing page and docs",
+    "notes": "Behaviour on exceeding Free limits, inactivity policy and card requirement are not stated (overage FAQs only cover Pay-as-you-go/Fixed). A card is needed to upgrade to pay-as-you-go, so Free does not auto-bill."
+  },
+  "fixture": false
+}

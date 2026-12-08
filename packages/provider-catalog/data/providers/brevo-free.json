@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "brevo-free",
+  "provider": "Brevo",
+  "product": "Marketing & Transactional Email",
+  "plan": "Free",
+  "category": "email",
+  "website": "https://www.brevo.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "emails-daily",
+      "description": "Emails per day (campaigns & transactional)",
+      "unit": "email",
+      "included": 300,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Pricing page: 'Daily email volume (campaigns & transactional)' '300 emails/day'; 'Upgrade to remove daily sending limit.' Starter is $9/month (from 5,000 emails/month)."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["transactional-email", "marketing-email", "smtp", "rest-api", "crm"],
+  "limitations": [
+    "300 emails/day shared between campaigns and transactional",
+    "Account must be approved before sending ('Once we approve your account for sending')",
+    "Emails carry a 'Sent by Brevo' sticker; removing it is a paid add-on",
+    "Free plan contact limit not stated in the fetched page content"
+  ],
+  "sources": [
+    {
+      "url": "https://www.brevo.com/pricing/",
+      "title": "Pricing Plans | Brevo",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing page HTML (plan cards render client-side; values read from page data and FAQ)",
+    "notes": "Page banner: 'Free forever, no credit card needed' (marketing claim; recorded only as no card required)."
+  },
+  "fixture": false
+}

@@ -1,0 +1,614 @@
+{
+  "$id": "https://raw.githubusercontent.com/bloxy-studios/zero-budget/main/schemas/provider.schema.json",
+  "title": "ZeroBudget plan record",
+  "description": "A provider plan or free tier with quotas, overage behaviour, terms and dated official sources. null means \"not stated by an official source\".",
+  "x-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "kind": {
+      "type": "string",
+      "const": "plan"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "product": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "static-hosting",
+        "serverless-compute",
+        "container-hosting",
+        "vm-compute",
+        "database-postgres",
+        "database-mysql",
+        "database-sqlite",
+        "database-nosql",
+        "vector-database",
+        "cache-kv",
+        "object-storage",
+        "authentication",
+        "email",
+        "ai-inference",
+        "speech",
+        "image-generation",
+        "search-scraping",
+        "browser-automation",
+        "realtime",
+        "observability",
+        "analytics",
+        "ci-cd",
+        "dns-domains",
+        "queue",
+        "other"
+      ]
+    },
+    "website": {
+      "type": "string",
+      "maxLength": 2048,
+      "format": "uri"
+    },
+    "pricingClassification": {
+      "type": "string",
+      "enum": [
+        "RECURRING_FREE",
+        "FREE_TRIAL",
+        "CREDIT_BASED",
+        "OPEN_SOURCE_SELF_HOSTED",
+        "CONDITIONAL_FREE",
+        "PAID",
+        "UNVERIFIED",
+        "DISCONTINUED"
+      ]
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fixedCharges": {
+      "default": [],
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "month",
+              "year",
+              "one-time"
+            ]
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "interval"
+        ]
+      }
+    },
+    "meters": {
+      "default": [],
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "request",
+              "GB",
+              "GB-month",
+              "GB-transferred",
+              "token",
+              "input-token",
+              "output-token",
+              "hour",
+              "vCPU-hour",
+              "GB-hour",
+              "build-minute",
+              "email",
+              "MAU",
+              "row-read",
+              "row-written",
+              "neuron",
+              "image",
+              "second",
+              "character",
+              "other"
+            ]
+          },
+          "included": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quotaPeriod": {
+            "type": "string",
+            "enum": [
+              "day",
+              "month",
+              "year",
+              "lifetime",
+              "none"
+            ]
+          },
+          "overage": {
+            "type": "string",
+            "enum": [
+              "billed",
+              "blocked",
+              "throttled",
+              "requires-upgrade",
+              "unknown"
+            ]
+          },
+          "pricing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "graduated",
+                      "volume",
+                      "flat"
+                    ]
+                  },
+                  "unitSize": {
+                    "default": 1,
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000000000000000
+                  },
+                  "appliesTo": {
+                    "default": "billable",
+                    "type": "string",
+                    "enum": [
+                      "billable",
+                      "total"
+                    ]
+                  },
+                  "tiers": {
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "upTo": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1000000000000000
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "price": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        }
+                      },
+                      "required": [
+                        "upTo",
+                        "price"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "model",
+                  "tiers"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "unit",
+          "included",
+          "quotaPeriod",
+          "overage",
+          "pricing"
+        ]
+      }
+    },
+    "paymentMethodRequired": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "overagesPossible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "commercialUse": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "prohibited",
+        "restricted",
+        "unknown"
+      ]
+    },
+    "regions": {
+      "type": "object",
+      "properties": {
+        "availability": {
+          "type": "string",
+          "enum": [
+            "global",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "included": {
+          "default": [],
+          "maxItems": 300,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "excluded": {
+          "default": [],
+          "maxItems": 300,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "availability"
+      ]
+    },
+    "license": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "spdx": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "spdx"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expiration": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "none-stated",
+            "fixed-duration",
+            "fixed-date",
+            "inactivity",
+            "unknown"
+          ]
+        },
+        "durationDays": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 36500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "capabilities": {
+      "default": [],
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      }
+    },
+    "limitations": {
+      "default": [],
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "sources": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "pricing",
+              "docs",
+              "terms",
+              "eligibility",
+              "announcement"
+            ]
+          },
+          "retrievedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "type",
+          "retrievedAt"
+        ]
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "partially-verified",
+            "unverified"
+          ]
+        },
+        "lastVerified": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "lastVerified"
+      ]
+    },
+    "fixture": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "id",
+    "provider",
+    "plan",
+    "category",
+    "website",
+    "pricingClassification",
+    "currency",
+    "paymentMethodRequired",
+    "overagesPossible",
+    "commercialUse",
+    "regions",
+    "expiration",
+    "sources",
+    "verification"
+  ]
+}

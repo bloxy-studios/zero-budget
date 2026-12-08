@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "mongodb-atlas-free",
+  "provider": "MongoDB",
+  "product": "Atlas",
+  "plan": "Free (M0)",
+  "category": "database-nosql",
+  "website": "https://www.mongodb.com/atlas",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "storage",
+      "description": "Data storage",
+      "unit": "GB",
+      "included": 0.5,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "512 MB; not configurable. Exceed behaviour for storage not quoted on fetched pages."
+    },
+    {
+      "id": "data-transfer-in",
+      "description": "Data transferred into the cluster",
+      "unit": "GB-transferred",
+      "included": 10,
+      "quotaPeriod": "none",
+      "overage": "throttled",
+      "pricing": null,
+      "notes": "10 GB per rolling seven-day period (quotaPeriod enum has no week). Network speed is throttled when exceeded."
+    },
+    {
+      "id": "data-transfer-out",
+      "description": "Data transferred out of the cluster",
+      "unit": "GB-transferred",
+      "included": 10,
+      "quotaPeriod": "none",
+      "overage": "throttled",
+      "pricing": null,
+      "notes": "10 GB per rolling seven-day period. Network speed is throttled when exceeded."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "restricted",
+    "included": [],
+    "excluded": [],
+    "notes": "Free clusters can only be deployed in a subset of AWS, Google Cloud and Azure regions (cloud regions, not countries)."
+  },
+  "license": null,
+  "expiration": {
+    "type": "inactivity",
+    "durationDays": 30,
+    "date": null,
+    "notes": "Atlas automatically pauses Free clusters after 30 days with zero connections."
+  },
+  "capabilities": ["mongodb", "document-database", "atlas-search", "multi-cloud"],
+  "limitations": [
+    "100 operations per second; excess is throttled with 1-second cooldowns",
+    "Max 500 connections; shared RAM/vCPU",
+    "Paused after 30 days with zero connections",
+    "One Free cluster per project; backups only in private preview"
+  ],
+  "sources": [
+    {
+      "url": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "title": "Atlas Free cluster limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.mongodb.com/pricing",
+      "title": "MongoDB pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Atlas limits docs and pricing page",
+    "notes": "Pricing page markets M0 as 'free forever'; recorded as RECURRING_FREE without that claim. Credit-card requirement not stated."
+  },
+  "fixture": false
+}

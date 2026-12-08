@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: client-shop-on-hobby-tier
+expected_outcome: |
+  Flags that Vercel Hobby is for personal/non-commercial use and GitHub Pages is not meant for e-commerce/commercial sites, suggests a compliant option and mentions payment fees.

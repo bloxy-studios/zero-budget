@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "cloudflare-dns-registrar",
+  "provider": "Cloudflare",
+  "product": "DNS + Registrar",
+  "plan": "Free DNS / at-cost Registrar",
+  "category": "dns-domains",
+  "website": "https://www.cloudflare.com/products/registrar/",
+  "pricingClassification": "PAID",
+  "currency": "USD",
+  "fixedCharges": [],
+  "meters": [
+    {
+      "id": "dns-queries",
+      "description": "Authoritative DNS queries",
+      "unit": "request",
+      "included": null,
+      "quotaPeriod": "none",
+      "overage": "unknown",
+      "pricing": null,
+      "notes": "DNS FAQ: Cloudflare 'offers free DNS services to customers on all plans' and 'never limits or caps DNS queries'; Free plan ($0/month) includes 'Fast, Easy-to-use DNS'. DNS record quotas per plan exist but were not read."
+    },
+    {
+      "id": "domain-registration",
+      "description": "Domain registration/renewal (per domain-year)",
+      "unit": "other",
+      "included": 0,
+      "quotaPeriod": "year",
+      "overage": "billed",
+      "pricing": null,
+      "notes": "Registrar charges at cost: 'Registration, transfer, and renewal prices are always at or below what registries and ICANN charge us'; 'No markup.' No official per-TLD price (incl. .com) is listed on the fetched pages, so pricing is null."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": null,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["authoritative-dns", "domain-registration", "ddos-protection", "universal-ssl", "cdn"],
+  "limitations": [
+    "Domains are never free: registration and renewal are charged at registry + ICANN cost",
+    "No .com price published on official pages reviewed; price set by the registry (Verisign for .com)",
+    "DNS is free but DNS record counts per zone are quota-limited by plan"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cloudflare.com/products/registrar/",
+      "title": "Cloudflare Registrar",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/registrar/",
+      "title": "Cloudflare Registrar docs",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/dns/troubleshooting/faq/",
+      "title": "DNS FAQ",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.cloudflare.com/plans/network-cdn/",
+      "title": "Cloudflare plans (Network & CDN)",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.cloudflare.com/tld-policies/",
+      "title": "Cloudflare TLD policies",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official registrar product page, docs, DNS FAQ, plans page and TLD policies",
+    "notes": "Recorded as PAID because the domain itself costs money; the DNS component is free. Whether Registrar requires Cloudflare DNS and payment-method details were not stated on fetched pages."
+  },
+  "fixture": false
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "cloudflare-pages-free",
+  "provider": "Cloudflare",
+  "product": "Pages",
+  "plan": "Free",
+  "category": "static-hosting",
+  "website": "https://pages.cloudflare.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "builds",
+      "description": "Builds",
+      "unit": "other",
+      "included": 500,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "500 builds per month; 1 concurrent build per account; 20-minute build timeout. Behaviour when the monthly build count is exceeded is not stated; marked blocked because no paid overage exists on Free."
+    },
+    {
+      "id": "functions-requests",
+      "description": "Pages Functions requests (count toward Workers Free daily quota)",
+      "unit": "request",
+      "included": 100000,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Shared with Workers Free 100,000 requests/day quota; resets at midnight UTC. Static asset requests are free and unlimited on both Free and paid plans."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": [
+    "static-sites",
+    "git-integration",
+    "preview-deployments",
+    "pages-functions",
+    "custom-domains",
+    "unlimited-static-requests"
+  ],
+  "limitations": [
+    "500 builds/month and only 1 concurrent build",
+    "20,000 files per site; 25 MiB max per asset",
+    "100 projects per account (not routinely increased)",
+    "Pages Functions consume the shared Workers Free 100,000 requests/day quota"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/pages/platform/limits/",
+      "title": "Pages limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/pages/functions/pricing/",
+      "title": "Pages Functions pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Cloudflare Pages limits and Functions pricing docs",
+    "notes": "No bandwidth figure is listed on the fetched pages; the Functions pricing page states static asset requests are free and unlimited. Cloudflare's product page (www.cloudflare.com/products/pages/) lists no Free plan details. Behaviour on exceeding builds is not stated."
+  },
+  "fixture": false
+}

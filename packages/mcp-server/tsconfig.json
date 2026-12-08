@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@zero-budget/core": ["../core/src/index.ts"],
+      "@zero-budget/provider-catalog": ["../provider-catalog/src/index.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}

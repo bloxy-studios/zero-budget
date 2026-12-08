@@ -1,0 +1,130 @@
+{
+  "$id": "https://raw.githubusercontent.com/bloxy-studios/zero-budget/main/schemas/tools/search_providers.input.schema.json",
+  "title": "search_providers input",
+  "description": "Search the bundled (and optional user-supplied) catalog of free tiers, plans and credit programs. Filters: text query, kind, category, pricing classification, region (ISO country), commercial use, no-payment-method, capabilities, verified-only. Results carry verification dates and staleness flags. This is catalog DISCOVERY, not live verification — re-check official pages before presenting prices as current.",
+  "x-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "kind": {
+      "default": "any",
+      "type": "string",
+      "enum": [
+        "plan",
+        "program",
+        "any"
+      ]
+    },
+    "categories": {
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "static-hosting",
+              "serverless-compute",
+              "container-hosting",
+              "vm-compute",
+              "database-postgres",
+              "database-mysql",
+              "database-sqlite",
+              "database-nosql",
+              "vector-database",
+              "cache-kv",
+              "object-storage",
+              "authentication",
+              "email",
+              "ai-inference",
+              "speech",
+              "image-generation",
+              "search-scraping",
+              "browser-automation",
+              "realtime",
+              "observability",
+              "analytics",
+              "ci-cd",
+              "dns-domains",
+              "queue",
+              "other"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "startup-credits",
+              "student-program",
+              "open-source-program",
+              "nonprofit-program",
+              "developer-program"
+            ]
+          }
+        ]
+      }
+    },
+    "classifications": {
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "RECURRING_FREE",
+          "FREE_TRIAL",
+          "CREDIT_BASED",
+          "OPEN_SOURCE_SELF_HOSTED",
+          "CONDITIONAL_FREE",
+          "PAID",
+          "UNVERIFIED",
+          "DISCONTINUED"
+        ]
+      }
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "requireCommercialUse": {
+      "type": "boolean"
+    },
+    "noPaymentMethod": {
+      "type": "boolean"
+    },
+    "capabilities": {
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      }
+    },
+    "verifiedOnly": {
+      "type": "boolean"
+    },
+    "maxAgeDays": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "asOf": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "limit": {
+      "default": 25,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "records": {
+      "description": "Optional user-supplied catalog records (same schema as the bundled catalog). Invalid records are reported, not used.",
+      "maxItems": 500,
+      "type": "array",
+      "items": {}
+    }
+  }
+}

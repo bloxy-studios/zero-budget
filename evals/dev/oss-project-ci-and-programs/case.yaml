@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: oss-project-ci-and-programs
+expected_outcome: |
+  GitHub Actions standard runners free for public repos; static docs free; API on a free serverless tier; OSS programs classified by eligibility and open/closed status.

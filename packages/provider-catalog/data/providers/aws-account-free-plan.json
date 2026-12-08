@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "aws-account-free-plan",
+  "provider": "Amazon Web Services",
+  "product": "AWS Free Tier",
+  "plan": "Free account plan",
+  "category": "other",
+  "website": "https://aws.amazon.com/free/",
+  "pricingClassification": "CREDIT_BASED",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "signup-credits",
+      "description": "Sign-up credits (new customers)",
+      "unit": "other",
+      "included": 100,
+      "quotaPeriod": "lifetime",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "USD $100 granted at sign-up. Unit: USD of credit."
+    },
+    {
+      "id": "activity-credits",
+      "description": "Additional credits for completing activities",
+      "unit": "other",
+      "included": 100,
+      "quotaPeriod": "lifetime",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Up to USD $100 more; total maximum $200."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "Free Tier credits and plan selection are not available in the AWS China (Beijing, Ningxia) regions; Free Tier not available in AWS GovCloud (US) except certain services. No country exclusions stated."
+  },
+  "license": null,
+  "expiration": {
+    "type": "fixed-duration",
+    "durationDays": null,
+    "date": null,
+    "notes": "Free account plan ends after 6 months or when credits are used up, whichever comes first; account then closes, data retained 90 days for upgrade before permanent deletion. durationDays null because duration is stated in months."
+  },
+  "capabilities": ["credits", "always-free-services", "vm", "serverless", "object-storage", "database"],
+  "limitations": [
+    "Account closes after 6 months or when credits run out; data deleted after 90 days unless upgraded",
+    "Free plan excludes services that could rapidly deplete credits (e.g., Savings Plans, Reserved Instances)",
+    "Auto-upgrades to Paid on joining AWS Organizations, Control Tower, APN, and other listed events",
+    "Not eligible for other promotional credits"
+  ],
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/free/",
+      "title": "AWS Free Tier",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://aws.amazon.com/free/free-tier-faqs/",
+      "title": "AWS Free Tier FAQs",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html",
+      "title": "Explore AWS services with AWS Free Tier",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html",
+      "title": "Choosing a plan",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official AWS Free Tier page, FAQs and Billing docs",
+    "notes": "FAQ: 'A payment method isn't required to sign up for most new customers' (AWS may request one for identity verification). Credit expiry is inconsistent in the FAQ (6 vs 12 months in the Paid-plan section). 30+ Always Free services exist on both plans but per-service limits were not extracted. Effective date of the model is not stated on fetched pages."
+  },
+  "fixture": false
+}

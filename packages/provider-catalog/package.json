@@ -1,0 +1,26 @@
+{
+  "name": "@zero-budget/provider-catalog",
+  "version": "1.0.0",
+  "description": "Community-maintained, source-cited catalog of free tiers, plans and credit programs for ZeroBudget.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/catalog.generated.json dist/",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@zero-budget/core": "workspace:*"
+  }
+}

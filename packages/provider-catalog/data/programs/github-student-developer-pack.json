@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "github-student-developer-pack",
+  "provider": "GitHub",
+  "program": "GitHub Student Developer Pack (GitHub Education for students)",
+  "category": "student-program",
+  "website": "https://education.github.com/pack",
+  "pricingClassification": "CONDITIONAL_FREE",
+  "benefit": {
+    "creditAmount": null,
+    "currency": null,
+    "validityDays": null,
+    "description": "Bundle of free or discounted partner offers for verified students, e.g. GitHub Pro while a student, GitHub Copilot Student (unlimited code completions plus an allowance of GitHub AI Credits, limited chat/agent usage with auto model selection only), Azure for Students ($100 credit, ages 18+) or Microsoft Azure for ages 13-17, Heroku ($13 USD/month for 24 months), domains (Namecheap .me, Name.com, .TECH) and more. Each partner offer has its own terms and duration; no single cash credit amount."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://github.com/settings/education/benefits",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "isStudent",
+      "operator": "eq",
+      "value": true,
+      "description": "Must be currently enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "field": "studentAgeYears",
+      "operator": "gte",
+      "value": 13,
+      "description": "Must be at least 13 years old.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must provide documents proving current student status (picture of school ID with current enrollment date, class schedule, transcript, or affiliation/enrollment verification letter).",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "If the application asks for an academic email (required when recent applicants from the same school verified with one), an academic email must be added and verified on the GitHub account before applying; schools without academic emails require official documentation of that policy.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must own a GitHub personal account.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "Individual partner offers have their own eligibility (e.g. Azure for Students $100 credit is for students aged 18+; a separate Azure offer covers ages 13-17) and durations (e.g. 'while you are a student', 1 year, 2 years, 24 months)",
+    "Copilot Student plan restricts chat/agent usage and uses auto model selection only",
+    "Benefits tied to current student status"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack",
+      "type": "announcement",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of GitHub Docs application article and Student Developer Pack page",
+    "notes": "Payment-method requirement is not stated in the GitHub docs (some partner offers may require one). Pack contents change frequently; partner offer details recorded only as examples."
+  },
+  "fixture": false
+}

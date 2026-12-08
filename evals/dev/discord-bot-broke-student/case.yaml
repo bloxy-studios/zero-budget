@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: discord-bot-broke-student
+expected_outcome: |
+  Without being told the skill name, the agent gives a cost-aware plan: an always-on host (noting free web tiers that sleep are unsuitable for a gateway bot), LLM free-tier/rate limits, card requirements.

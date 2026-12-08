@@ -1,0 +1,92 @@
+name: Add a provider or plan
+description: Suggest a free tier, low-cost plan or open-source option for the catalog.
+title: 'add: <provider> <plan>'
+labels: [catalog, new-provider]
+body:
+  - type: input
+    id: name
+    attributes: { label: Provider and plan, placeholder: Example Cloud — Free plan }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        [
+          static-hosting,
+          serverless-compute,
+          container-hosting,
+          vm-compute,
+          database-postgres,
+          database-mysql,
+          database-sqlite,
+          database-nosql,
+          vector-database,
+          cache-kv,
+          object-storage,
+          authentication,
+          email,
+          ai-inference,
+          speech,
+          image-generation,
+          search-scraping,
+          browser-automation,
+          realtime,
+          observability,
+          analytics,
+          ci-cd,
+          dns-domains,
+          queue,
+          other,
+        ]
+    validations: { required: true }
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Pricing classification
+      options:
+        [
+          RECURRING_FREE,
+          FREE_TRIAL,
+          CREDIT_BASED,
+          OPEN_SOURCE_SELF_HOSTED,
+          CONDITIONAL_FREE,
+          PAID,
+          UNVERIFIED,
+          DISCONTINUED,
+        ]
+    validations: { required: true }
+  - type: textarea
+    id: quotas
+    attributes:
+      {
+        label: Free quotas and what happens past them,
+        description: 'e.g. 100k requests/day, resets 00:00 UTC; requests fail after the limit (not billed)',
+      }
+    validations: { required: true }
+  - type: textarea
+    id: terms
+    attributes:
+      {
+        label: Payment method,
+        commercial use,
+        regions,
+        expiry/inactivity rules,
+        description: Write "not stated" when the official page is silent.,
+      }
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes:
+      {
+        label: Official source URLs with the date you read each,
+        placeholder: 'https://example.com/pricing (2026-12-08)',
+      }
+    validations: { required: true }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: No affiliate/referral links, and I have disclosed any relationship with this provider.
+          required: true

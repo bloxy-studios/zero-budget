@@ -1,0 +1,114 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "render-web-service-free",
+  "provider": "Render",
+  "product": "Web Services",
+  "plan": "Free (Hobby workspace)",
+  "category": "container-hosting",
+  "website": "https://render.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "instance-hours",
+      "description": "Free instance hours per workspace",
+      "unit": "hour",
+      "included": 750,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "When exhausted, Render suspends all Free web services until the start of the next month; unused hours do not roll over."
+    },
+    {
+      "id": "outbound-bandwidth",
+      "description": "Outbound bandwidth (workspace)",
+      "unit": "GB-transferred",
+      "included": 5,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.15
+          }
+        ]
+      },
+      "notes": "Billed only with a payment method on file; without one, all Free services are suspended for the rest of the month."
+    },
+    {
+      "id": "build-minutes",
+      "description": "Build pipeline minutes (workspace)",
+      "unit": "build-minute",
+      "included": 500,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1000,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 5.0
+          }
+        ]
+      },
+      "notes": "Billed with a payment method on file; without one (or at spend limit) new builds are disabled while existing services keep running."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": true,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["docker", "web-services", "auto-deploy-from-git", "managed-tls", "custom-domains"],
+  "limitations": [
+    "Spins down after 15 minutes without inbound traffic; ~1 minute cold start",
+    "0.1 CPU / 512 MB RAM, single instance, no persistent disk",
+    "Outbound SMTP ports 25/465/587 blocked; may be restarted at any time",
+    "Render advises: do not use Free instances for production applications"
+  ],
+  "sources": [
+    {
+      "url": "https://render.com/docs/free",
+      "title": "Deploy for Free",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://render.com/pricing",
+      "title": "Render pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Render free-tier docs and pricing page",
+    "notes": "paymentMethodRequired=false is based on docs describing behaviour 'If you haven't added a payment method'. Render states Free instances should not be used for production but does not prohibit commercial use."
+  },
+  "fixture": false
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "neon-postgres-free",
+  "provider": "Neon",
+  "product": "Postgres",
+  "plan": "Free",
+  "category": "database-postgres",
+  "website": "https://neon.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "compute",
+      "description": "Compute (CU-hours) per project",
+      "unit": "other",
+      "included": 100,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "100 CU-hours per project per month (unit: CU-hour). When exhausted, that project's compute is suspended until the next billing period; other projects unaffected."
+    },
+    {
+      "id": "storage",
+      "description": "Postgres storage per project",
+      "unit": "GB",
+      "included": 1,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "1 GB per project, 20 GB across all projects. At the cap, writes fail; reads and exports still work."
+    },
+    {
+      "id": "egress",
+      "description": "Public network transfer per project",
+      "unit": "GB-transferred",
+      "included": 5,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Shared across Postgres, Object Storage and Functions in the project; when exhausted, compute is suspended (SQLSTATE 53000)."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["postgres", "serverless-postgres", "branching", "scale-to-zero", "autoscaling", "neon-auth"],
+  "limitations": [
+    "Scale-to-zero after 5 minutes idle cannot be disabled (cold starts)",
+    "Autoscaling capped at 2 CU (8 GB RAM)",
+    "6-hour restore/history window (up to 1 GB of changes)",
+    "Max 100 projects and 10 branches per project"
+  ],
+  "sources": [
+    {
+      "url": "https://neon.com/pricing",
+      "title": "Neon pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://neon.com/docs/introduction/plans",
+      "title": "Neon plans",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Neon pricing page and plans docs",
+    "notes": "Pricing page states no credit card is needed for Free (a card is required only for AI Gateway credits)."
+  },
+  "fixture": false
+}

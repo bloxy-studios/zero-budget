@@ -1,0 +1,463 @@
+{
+  "$id": "https://raw.githubusercontent.com/bloxy-studios/zero-budget/main/schemas/tools/check_eligibility.input.schema.json",
+  "title": "check_eligibility input",
+  "description": "Evaluate startup/student/open-source credit programs against a self-reported profile (country, incorporation, company age, funding, revenue, accelerator, student status, business email, prior credits, payment method). Returns ELIGIBLE / POTENTIALLY_ELIGIBLE / INELIGIBLE / ELIGIBILITY_UNVERIFIED per program with the reason for every matched, failed, unknown or manual-review condition. Omitted profile fields are unknown, never false.",
+  "x-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "type": "object",
+      "properties": {
+        "countryOfResidence": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "incorporationCountry": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "isIncorporated": {
+          "type": "boolean"
+        },
+        "companyAgeMonths": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2400
+        },
+        "totalFundingUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "annualRevenueUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hasInstitutionalFunding": {
+          "type": "boolean"
+        },
+        "inAccelerator": {
+          "type": "boolean"
+        },
+        "isStudent": {
+          "type": "boolean"
+        },
+        "studentAgeYears": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "hasBusinessEmail": {
+          "type": "boolean"
+        },
+        "hasWebsite": {
+          "type": "boolean"
+        },
+        "priorCreditsReceived": {
+          "type": "boolean"
+        },
+        "hasPaymentMethod": {
+          "type": "boolean"
+        },
+        "isOpenSourceProject": {
+          "type": "boolean"
+        },
+        "isNonprofit": {
+          "type": "boolean"
+        }
+      }
+    },
+    "programIds": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      }
+    },
+    "programs": {
+      "description": "Inline program records to evaluate in addition to programIds.",
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "schemaVersion": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "kind": {
+            "type": "string",
+            "const": "program"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "program": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "startup-credits",
+              "student-program",
+              "open-source-program",
+              "nonprofit-program",
+              "developer-program"
+            ]
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "pricingClassification": {
+            "type": "string",
+            "enum": [
+              "RECURRING_FREE",
+              "FREE_TRIAL",
+              "CREDIT_BASED",
+              "OPEN_SOURCE_SELF_HOSTED",
+              "CONDITIONAL_FREE",
+              "PAID",
+              "UNVERIFIED",
+              "DISCONTINUED"
+            ]
+          },
+          "benefit": {
+            "type": "object",
+            "properties": {
+              "creditAmount": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "validityDays": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 36500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "creditAmount",
+              "currency",
+              "validityDays",
+              "description"
+            ]
+          },
+          "acceptingApplications": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "applicationUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048,
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "eligibility": {
+            "maxItems": 60,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "countryOfResidence",
+                    "incorporationCountry",
+                    "isIncorporated",
+                    "companyAgeMonths",
+                    "totalFundingUsd",
+                    "annualRevenueUsd",
+                    "hasInstitutionalFunding",
+                    "inAccelerator",
+                    "isStudent",
+                    "studentAgeYears",
+                    "hasBusinessEmail",
+                    "hasWebsite",
+                    "priorCreditsReceived",
+                    "hasPaymentMethod",
+                    "isOpenSourceProject",
+                    "isNonprofit",
+                    "custom"
+                  ]
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    "eq",
+                    "neq",
+                    "in",
+                    "notIn",
+                    "lt",
+                    "lte",
+                    "gt",
+                    "gte"
+                  ]
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "maxItems": 300,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "source": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 2048,
+                      "format": "uri"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "operator",
+                "value",
+                "description"
+              ]
+            }
+          },
+          "paymentMethodRequired": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "limitations": {
+            "default": [],
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "sources": {
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "format": "uri"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "pricing",
+                    "docs",
+                    "terms",
+                    "eligibility",
+                    "announcement"
+                  ]
+                },
+                "retrievedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "url",
+                "type",
+                "retrievedAt"
+              ]
+            }
+          },
+          "verification": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "partially-verified",
+                  "unverified"
+                ]
+              },
+              "lastVerified": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "method": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "notes": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "lastVerified"
+            ]
+          },
+          "fixture": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "kind",
+          "id",
+          "provider",
+          "program",
+          "category",
+          "website",
+          "pricingClassification",
+          "benefit",
+          "acceptingApplications",
+          "eligibility",
+          "paymentMethodRequired",
+          "sources",
+          "verification"
+        ]
+      }
+    },
+    "asOf": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "maxEvidenceAgeDays": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650
+    }
+  },
+  "required": [
+    "profile"
+  ]
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: heroku-free-dynos-discontinued
+expected_outcome: |
+  States Heroku free dynos were discontinued and offers current alternatives with verified limits.

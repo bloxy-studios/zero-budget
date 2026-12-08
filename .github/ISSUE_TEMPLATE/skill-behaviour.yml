@@ -1,0 +1,21 @@
+name: Skill behaviour problem
+description: The skill gave a wrong, unsafe, unhelpful or overlong answer, or triggered when it shouldn't (or didn't when it should).
+title: 'skill: <short summary>'
+labels: [skill]
+body:
+  - type: input
+    id: agent
+    attributes: { label: Agent and version, placeholder: Claude Code 2.1.332 / Codex 0.116 / … }
+    validations: { required: true }
+  - type: textarea
+    id: prompt
+    attributes: { label: Prompt (redact private data) }
+    validations: { required: true }
+  - type: textarea
+    id: got
+    attributes: { label: What happened }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What should have happened }
+    validations: { required: true }

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: eu-chatbot-gemini-free-tier
+expected_outcome: |
+  Flags that Google's terms require paid services for apps offered to users in the EEA/UK/Switzerland, flags free-tier data-use terms, and gives a cheap compliant alternative with a cost estimate.

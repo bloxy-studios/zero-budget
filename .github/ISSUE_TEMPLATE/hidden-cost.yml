@@ -1,0 +1,16 @@
+name: Hidden cost or billing risk
+description: A cost, restriction or billing behaviour that ZeroBudget missed (egress, card requirement, inactivity deletion, data-use terms…).
+title: 'hidden cost: <provider/area> — <summary>'
+labels: [hidden-cost]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What is the hidden cost or risk?, description: Who it affects and when it appears. }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Official source (if provider-specific) }
+  - type: textarea
+    id: skill
+    attributes:
+      { label: Did the skill miss it? Paste the prompt and the relevant part of the answer (redact private data). }

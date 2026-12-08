@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: render-free-postgres-expiry
+expected_outcome: |
+  Explains free Render Postgres is time-limited (trial-like), urges backup before deletion, offers recurring free Postgres alternatives with their caveats.

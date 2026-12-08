@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "neon-startups-self-funded",
+  "provider": "Neon (Databricks)",
+  "program": "Neon Credits for Startups - Self-Funded track",
+  "category": "startup-credits",
+  "website": "https://neon.com/startups",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": 365,
+    "description": "Self-Funded track: up to $1,000 in Neon credits, onboarding support from the Neon product team, and early access to new Neon features. Credits valid for 12 months from the date of acceptance. (Separate Venture-Backed track, not this record: up to $200K in Neon and Databricks credits for VC-backed startups with at least $1M in funding or participants in recognized accelerators.)"
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://neon.com/startups#startups-form",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be an early-stage, self-funded startup.",
+      "source": "https://neon.com/startups"
+    },
+    {
+      "field": "totalFundingUsd",
+      "operator": "lt",
+      "value": 1000000,
+      "description": "Less than $1M in funding.",
+      "source": "https://neon.com/startups"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be building an early-stage product or MVP.",
+      "source": "https://neon.com/startups"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "Credits expire 12 months from the date of acceptance",
+    "After credits are used up or expire, the account continues on the selected plan and usage beyond the credit is billed normally",
+    "Award is 'up to' $1,000; exact amount depends on stage and funding",
+    "Existing Neon/Databricks users may apply; credits are added to the current account"
+  ],
+  "sources": [
+    {
+      "url": "https://neon.com/startups",
+      "title": "Neon Credits for Startups",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Neon startups page and FAQ (HTML read directly)",
+    "notes": "Chosen over Vercel's Open Source Program, whose official page (https://vercel.com/open-source-program, retrieved 2026-12-08) states 'Applications are currently closed.' Open status inferred from the live application form. Payment-method requirement not stated. Venture-Backed track applies via https://sites.google.com/databricks.com/startup-program-apply."
+  },
+  "fixture": false
+}

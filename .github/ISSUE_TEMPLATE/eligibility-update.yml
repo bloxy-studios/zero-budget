@@ -1,0 +1,25 @@
+name: Credit program eligibility update
+description: A startup, student or open-source program changed its eligibility, amount, or status.
+title: 'eligibility: <program> — <change>'
+labels: [catalog, programs]
+body:
+  - type: input
+    id: program
+    attributes: { label: Program (and record id if known) }
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes:
+      {
+        label: What changed?,
+        description: 'Amount, validity, country/age/funding rules, prior-credit rules, open/closed status, deadline.',
+      }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Official program page or terms URL }
+    validations: { required: true }
+  - type: input
+    id: date
+    attributes: { label: Date you read it (YYYY-MM-DD) }
+    validations: { required: true }

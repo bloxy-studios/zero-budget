@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "nvidia-inception",
+  "provider": "NVIDIA",
+  "program": "NVIDIA Inception",
+  "category": "developer-program",
+  "website": "https://www.nvidia.com/en-us/startups/",
+  "pricingClassification": "CONDITIONAL_FREE",
+  "benefit": {
+    "creditAmount": null,
+    "currency": null,
+    "validityDays": null,
+    "description": "Free membership program for AI startups (no application, membership, or equity fees). Benefits are non-cash: free self-paced Deep Learning Institute courses and discounted workshops, preferred pricing (rebate on supplier price) on select NVIDIA hardware/software, exclusive partner offers, access to free cloud credits from NVIDIA and partners (amounts not published), investor networking (VC Alliance), and co-marketing."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://programs.nvidia.com/phoenix/application",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "isIncorporated",
+      "operator": "eq",
+      "value": true,
+      "description": "Must be officially incorporated; incorporation date is required in the application (unincorporated startups cannot apply).",
+      "source": "https://www.nvidia.com/en-us/startups/faq/"
+    },
+    {
+      "field": "companyAgeMonths",
+      "operator": "lt",
+      "value": 120,
+      "description": "Company must be less than 10 years old.",
+      "source": "https://www.nvidia.com/en-us/startups/faq/"
+    },
+    {
+      "field": "hasWebsite",
+      "operator": "eq",
+      "value": true,
+      "description": "Must maintain a working website.",
+      "source": "https://www.nvidia.com/en-us/startups/faq/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must have a clear use case for NVIDIA technology.",
+      "source": "https://www.nvidia.com/en-us/startups/faq/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be actively operated by at least one founder.",
+      "source": "https://www.nvidia.com/en-us/startups/faq/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Not eligible: consulting and outsourced development firms, companies associated with cryptocurrency, cloud service providers, resellers and distributors, and public companies.",
+      "source": "https://www.nvidia.com/en-us/startups/faq/"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Application requires a company pitch deck; product and company details must be kept updated in the portal to remain eligible for benefits.",
+      "source": "https://www.nvidia.com/en-us/startups/faq/"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "No guaranteed cash or cloud credit amount; cloud credits come from NVIDIA and partners with their own terms",
+    "Preferred pricing only on select hardware/software, applied as a rebate via suppliers (NVIDIA does not sell directly to members); subject to change",
+    "No special access to GPUs unavailable on the market",
+    "Must keep portal profile updated to remain eligible for benefits"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nvidia.com/en-us/startups/",
+      "title": "NVIDIA Inception Program",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/startups/faq/",
+      "title": "NVIDIA Inception FAQ",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official NVIDIA Inception page and FAQ (HTML read directly)",
+    "notes": "Any funding stage may apply; revenue not required. 'No application fees, deadlines, or cohorts.' Payment-method requirement not stated (membership is free). Application URL taken from the page's Apply Now link."
+  },
+  "fixture": false
+}

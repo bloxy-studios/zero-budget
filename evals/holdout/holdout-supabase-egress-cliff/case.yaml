@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: holdout-supabase-egress-cliff
+expected_outcome: |
+  Explains why egress is high and how to reduce it; compares $25 plan with priced alternatives and their limit behaviour; notes commercial use and hard-cutoff risk; weighs self-hosting burden; keeps staying-on-platform options first.

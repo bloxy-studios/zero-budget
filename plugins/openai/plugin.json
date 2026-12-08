@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zero-budget",
+  "version": "1.0.0",
+  "description": "ZeroBudget plans and verifies the lowest-cost realistic way to build, deploy and run software: recurring free tiers, open-source and self-hosted options, AI/LLM inference costs and startup or student credit programs. It checks official pricing pages, classifies offers (recurring free, trial, credits, self-hosted), calculates monthly costs and quota limits, and surfaces hidden costs such as domains, egress, card requirements and commercial-use restrictions.",
+  "author": { "name": "bloxy-studios", "url": "https://github.com/bloxy-studios" },
+  "homepage": "https://github.com/bloxy-studios/zero-budget",
+  "repository": "https://github.com/bloxy-studios/zero-budget",
+  "license": "MIT",
+  "keywords": ["cost", "free-tier", "hosting", "cloud", "llm-cost", "startup-credits", "finops"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ZeroBudget",
+        "shortDescription": "Lowest-cost stacks, verified",
+        "longDescription": "Describe what you want to build and your budget. ZeroBudget breaks it into essential components, finds recurring free tiers, self-hosted and low-cost options, checks each provider's official pricing page, and returns a costed plan with a feasibility verdict, quota limits, hidden costs, billing safeguards and sources with dates. It also audits existing cloud bills, estimates LLM inference costs and checks startup or student credit eligibility honestly.",
+        "developerName": "bloxy-studios",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "websiteURL": "https://github.com/bloxy-studios/zero-budget",
+        "defaultPrompt": [
+          "Plan the cheapest realistic stack for my app",
+          "Audit my cloud bill and find safe savings",
+          "Which startup credits do we qualify for?"
+        ],
+        "brandColor": "#2F9E5B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

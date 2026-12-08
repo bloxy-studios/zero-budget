@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "backblaze-b2-free",
+  "provider": "Backblaze",
+  "product": "B2 Cloud Storage",
+  "plan": "Pay-as-you-go (first 10 GB free)",
+  "category": "object-storage",
+  "website": "https://www.backblaze.com/cloud-storage",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "storage",
+      "description": "Storage",
+      "unit": "GB-month",
+      "included": 10,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1000,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 6.95
+          }
+        ]
+      },
+      "notes": "First 10 GB free; then $6.95/TB/30 days (unitSize 1000 GB assumes decimal TB, not stated). transaction-pricing page still cites $0.005/GB/month, conflicting with the main pricing page."
+    },
+    {
+      "id": "egress",
+      "description": "Download (egress)",
+      "unit": "GB-transferred",
+      "included": null,
+      "quotaPeriod": "month",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 1,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.01
+          }
+        ]
+      },
+      "notes": "Free up to 3x average monthly storage (not a fixed amount, so included=null); free via partner CDNs/compute."
+    },
+    {
+      "id": "class-d-transactions",
+      "description": "Class D API calls",
+      "unit": "request",
+      "included": 2500,
+      "quotaPeriod": "day",
+      "overage": "billed",
+      "pricing": {
+        "model": "graduated",
+        "unitSize": 10000,
+        "tiers": [
+          {
+            "upTo": null,
+            "price": 0.004
+          }
+        ]
+      },
+      "notes": "Class A, B and C calls are free for pay-as-you-go customers."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": true,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["s3-compatible-api", "object-lock", "cdn-partner-free-egress"],
+  "limitations": [
+    "Only 10 GB free storage",
+    "Free egress limited to 3x average monthly storage",
+    "Usage beyond the free amounts is billed unless account caps are set"
+  ],
+  "sources": [
+    {
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "title": "B2 pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
+      "title": "B2 transaction pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Backblaze pricing pages",
+    "notes": "Payment-method requirement and behaviour without billing info could not be confirmed: the Backblaze Help Center article returned HTTP 403. Storage rate conflicts between pages ($6.95/TB vs $0.005/GB); the main pricing page is used."
+  },
+  "fixture": false
+}

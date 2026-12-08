@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "mongodb-for-startups",
+  "provider": "MongoDB",
+  "program": "MongoDB for Startups",
+  "category": "startup-credits",
+  "website": "https://www.mongodb.com/solutions/startups",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": null,
+    "description": "Up to $15,000 in MongoDB Atlas credits; amount depends on the startup's stage and investment partner (VC or accelerator). Tiers: Inspire (bootstrapped, baseline credits), Grow, Innovate, Scale (maximum credits); per-tier dollar amounts not published. Validity from promo-code activation: six months for $500 credits, 12 months for credits above $500."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://www.mongodb.com/solutions/startups#startups",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "companyAgeMonths",
+      "operator": "lte",
+      "value": 84,
+      "description": "Startup must be 7 years old or younger.",
+      "source": "https://www.mongodb.com/solutions/startups"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Funding stage must be Series B or earlier.",
+      "source": "https://www.mongodb.com/solutions/startups"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be building a single software product; agencies and dev shops are not eligible.",
+      "source": "https://www.mongodb.com/solutions/startups"
+    },
+    {
+      "field": "hasWebsite",
+      "operator": "eq",
+      "value": true,
+      "description": "Must have an active company website.",
+      "source": "https://www.mongodb.com/solutions/startups"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must have an active company LinkedIn profile (form allows a personal LinkedIn if the company has no public profile).",
+      "source": "https://www.mongodb.com/solutions/startups"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must not have previously been accepted for the maximum credit offer; previously accepted startups may receive top-up credits case by case.",
+      "source": "https://www.mongodb.com/solutions/startups"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "Credits apply to MongoDB Atlas products only, and only to future charges (not past usage)",
+    "Promo code must be activated within 30 days of receipt or it expires",
+    "Credits expire six months ($500 credits) or 12 months (credits above $500) after activation; extensions reviewed case by case if requested before expiry",
+    "Voyage AI usage covered only when used through the Atlas API",
+    "Only Organization Owners or Organization Billing Admins can apply the promo code",
+    "Atlas Developer Support free only for the first 30 days"
+  ],
+  "sources": [
+    {
+      "url": "https://www.mongodb.com/solutions/startups",
+      "title": "MongoDB for Startups",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official MongoDB for Startups page including FAQ (HTML read directly)",
+    "notes": "Open status inferred from the live 'Apply Now' application form; no deadline or closure notice shown. Payment-method requirement not stated. Existing Atlas users are eligible. validityDays null because it depends on award size (6 or 12 months)."
+  },
+  "fixture": false
+}

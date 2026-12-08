@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "resend-transactional-free",
+  "provider": "Resend",
+  "product": "Transactional Email",
+  "plan": "Free",
+  "category": "email",
+  "website": "https://resend.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "emails-monthly",
+      "description": "Transactional emails per month",
+      "unit": "email",
+      "included": 3000,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Pro: $20/mo for 50,000 emails, overage $0.90 per 1,000."
+    },
+    {
+      "id": "emails-daily",
+      "description": "Transactional emails per day",
+      "unit": "email",
+      "included": 100,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "'The Free plan is limited to 100 emails per day.'"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["transactional-email", "rest-api", "smtp", "custom-domains", "webhooks"],
+  "limitations": [
+    "100 emails/day cap on Free",
+    "3 domains",
+    "30-day data retention",
+    "Marketing email free tier is separate (1,000 contacts)"
+  ],
+  "sources": [
+    {
+      "url": "https://resend.com/pricing",
+      "title": "Resend Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing page",
+    "notes": "Card requirement and commercial-use terms not stated on the pricing page."
+  },
+  "fixture": false
+}

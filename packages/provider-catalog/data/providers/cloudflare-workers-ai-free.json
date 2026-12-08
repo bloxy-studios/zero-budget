@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "cloudflare-workers-ai-free",
+  "provider": "Cloudflare",
+  "product": "Workers AI",
+  "plan": "Workers Free",
+  "category": "ai-inference",
+  "website": "https://developers.cloudflare.com/workers-ai/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "neurons",
+      "description": "Workers AI Neurons",
+      "unit": "neuron",
+      "included": 10000,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Resets daily at 00:00 UTC. On Workers Free, 'further operations will fail with an error' once exceeded. Workers Paid includes the same 10,000 Neurons/day then bills $0.011 per 1,000 Neurons."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "global",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["text-generation", "embeddings", "image-generation", "speech-to-text", "serverless-gpu"],
+  "limitations": [
+    "10,000 Neurons/day hard cap on Free; upgrade to Workers Paid for more",
+    "Text generation default rate limit 300 requests/minute",
+    "Some models require the Workers Paid plan",
+    "Neuron cost varies per model, so token/request equivalents differ by model"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "title": "Workers AI pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/platform/limits/",
+      "title": "Workers AI limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing and limits docs",
+    "notes": "paymentMethodRequired=false inferred from the Workers Free plan having no overage rate; commercial-use terms not reviewed."
+  },
+  "fixture": false
+}

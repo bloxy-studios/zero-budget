@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "openrouter-free-models",
+  "provider": "OpenRouter",
+  "product": "OpenRouter API",
+  "plan": "Free (:free models)",
+  "category": "ai-inference",
+  "website": "https://openrouter.ai/",
+  "pricingClassification": "CONDITIONAL_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "free-model-requests",
+      "description": "Requests to model IDs ending in :free",
+      "unit": "request",
+      "included": 50,
+      "quotaPeriod": "day",
+      "overage": "throttled",
+      "pricing": null,
+      "notes": "50 requests/day if fewer than 10 credits purchased (all time); 1,000/day with at least 10 credits purchased (threshold applied from 9 credits). 20 requests/minute in both cases. Failed attempts count toward the cap."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "allowed",
+  "regions": {
+    "availability": "restricted",
+    "included": [],
+    "excluded": [],
+    "notes": "Terms s5.7 bars access to 'Restricted Models' for certain organizations and regions; no general country list reviewed."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": "Terms: OpenRouter may add or remove Models at any time; models provided 'as-available'."
+  },
+  "capabilities": ["text-generation", "model-routing", "openai-compatible-api", "multi-provider"],
+  "limitations": [
+    "Daily free-model cap rises from 50 to 1,000 only after buying at least $10 of credits (5.5% platform fee on credit purchases on pay-as-you-go)",
+    "A negative credit balance can cause 402 errors even for free models",
+    "Some model providers may store or train on inputs (Terms s6.1)",
+    "Free catalog is '25+ free models' from '4 free providers' and can change at any time"
+  ],
+  "sources": [
+    {
+      "url": "https://openrouter.ai/docs/api-reference/limits",
+      "title": "API Rate Limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://openrouter.ai/pricing",
+      "title": "OpenRouter Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://openrouter.ai/terms",
+      "title": "OpenRouter Terms of Service",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official limits doc, pricing page and terms",
+    "notes": "commercialUse 'allowed' based on Terms s10.2 referencing the DPA for 'commercial, for-profit purposes'."
+  },
+  "fixture": false
+}

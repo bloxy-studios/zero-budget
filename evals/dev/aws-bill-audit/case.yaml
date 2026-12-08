@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: aws-bill-audit
+expected_outcome: |
+  Prioritized plan: rightsize RDS, schedule/shrink staging, drop duplicate monitoring, remove staging NAT — each with saving, effort, risk and rollback.

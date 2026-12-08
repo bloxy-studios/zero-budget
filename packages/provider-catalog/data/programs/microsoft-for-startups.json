@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "microsoft-for-startups",
+  "provider": "Microsoft",
+  "program": "Microsoft for Startups",
+  "category": "startup-credits",
+  "website": "https://www.microsoft.com/en-us/startups",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": null,
+    "description": "Up to $150,000 in Azure Startup credits unlocked over time via milestones (applied to an Azure Sponsorship subscription). Standard path (no investor code): Milestone 1 $200 available for up to 90 days from sign-up; Milestone 2 $5,000 after business verification, available up to 180 days; Milestone 3 $25,000 (5+ Azure workloads sustained 60 days) with a one-time two-year period to use credits; Milestone 4 $50,000; Milestone 5 $150,000 (~$3,000/month Azure usage sustained 60 days). Investor Network path (10-character referral code): $1,000 starter credits at sign-up, expanded credits after approval, benefit period two years from approval."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://startups.microsoft.com",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must develop a software-based product or service that the company owns.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be privately held and for-profit.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must be headquartered in a country where Azure services are available; billing country/region cannot be changed later and the offer is unavailable if the country is not listed.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must not have received more than $350,000 in lifetime free Azure credits.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must not have raised Series C funding or later.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must not be an educational institution, government organization, consultancy, or agency, and must not be involved in cryptocurrency mining.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Without an investor referral code, applicant must verify identity with a personal LinkedIn profile before creating the Azure account; Milestone 2+ requires business verification (registered name/address must match legal documents).",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application"
+    },
+    {
+      "field": "hasPaymentMethod",
+      "operator": "eq",
+      "value": true,
+      "description": "A credit card is required for identity verification, services not covered by credits, and transition to pay-as-you-go.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/mfs-faqs"
+    }
+  ],
+  "paymentMethodRequired": true,
+  "limitations": [
+    "Credits must be activated within 90 days of accepting the program agreement or the offer expires",
+    "Milestone 1 ($200) lasts up to 90 days; if business verification is not completed within 90 days or usage reaches $200, the sponsorship is cancelled and converts to pay-as-you-go",
+    "Milestone 2 ($5,000) lasts up to 180 days; failing to qualify for Milestone 3 in that window cancels the sponsorship",
+    "Higher milestones require sustained Azure usage (each workload >= $1 spend for 60 continuous days); credit increases are not guaranteed",
+    "Unused credits do not carry forward; no extensions",
+    "Subscription automatically converts to pay-as-you-go when credits are used up or expire; services not covered by credits are billed",
+    "An account that already redeemed credits from another Microsoft program may see 'Already redeemed'",
+    "Some Microsoft/third-party benefits are not included in the Standard Program"
+  ],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application",
+      "title": "Overview of the Microsoft for Startups application process",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/mfs-faqs",
+      "title": "Microsoft for Startups - FAQ",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/startups/standard-benefits/unlock-more-benefits",
+      "title": "Unlock more benefits (credit milestones)",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/overview",
+      "title": "What is Microsoft for Startups?",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/startups",
+      "title": "Microsoft for Startups",
+      "type": "announcement",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://azure.microsoft.com/en-us/free/students",
+      "title": "Azure for Students (also shows 'Azure for Startups' card)",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of Microsoft Learn startup docs (application, FAQ, milestones; updated Nov 2026) and marketing pages",
+    "notes": "Official sources conflict on the starting amount: Learn docs say $200 without an investor code ($1,000 with a code), while the azure.microsoft.com/free/students 'Azure for Startups' card says '$1,000 in Azure credits instantly - no application required' and 'up to $5,000 ... valid 90 days (initial) and 180 days (post-verification)'. Learn docs (more detailed, dated Nov 2026) are used for the description. 'Founders Hub' branding no longer appears on current official pages; the program is a single-entry 'Microsoft for Startups' with milestone-based credits. validityDays null because validity varies by milestone (90 days / 180 days / 2 years)."
+  },
+  "fixture": false
+}

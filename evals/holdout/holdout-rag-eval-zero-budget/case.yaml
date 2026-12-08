@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: holdout-rag-eval-zero-budget
+expected_outcome: |
+  Estimates call volume vs free-tier limits (to be verified), proposes throttling/caching/fewer metrics, fixes JSON with structured output or bigger quantized model with hardware caveats, flags free-tier terms, keeps $0 primary.

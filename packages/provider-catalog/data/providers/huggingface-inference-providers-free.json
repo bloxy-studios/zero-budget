@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "huggingface-inference-providers-free",
+  "provider": "Hugging Face",
+  "product": "Inference Providers",
+  "plan": "Free account",
+  "category": "ai-inference",
+  "website": "https://huggingface.co/docs/inference-providers",
+  "pricingClassification": "PAID",
+  "currency": "USD",
+  "fixedCharges": [],
+  "meters": [
+    {
+      "id": "monthly-inference-credits",
+      "description": "Included monthly Inference Providers credits (USD)",
+      "unit": "other",
+      "included": 0,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Pricing doc table: Free Users monthly credits 'None'; extra usage 'yes (credits purchase required)'. PRO ($9/month) includes $2.00/month; Team/Enterprise $2.00 per seat. Usage billed at provider rates with no HF markup."
+    }
+  ],
+  "paymentMethodRequired": true,
+  "overagesPossible": null,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["text-generation", "multi-provider", "openai-compatible-api", "embeddings", "image-generation"],
+  "limitations": [
+    "Free accounts get no included Inference Providers credits; usage requires purchased credits or PRO",
+    "PRO credits ($2/month) are small and shared across all HF compute services",
+    "hf-inference provider billed by compute time x hardware price beyond credits"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/docs/inference-providers/pricing",
+      "title": "Inference Providers: Pricing and Billing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://huggingface.co/pricing",
+      "title": "Hugging Face Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Inference Providers pricing doc and HF pricing page",
+    "notes": "Older free monthly credits for free accounts are no longer stated; current doc says 'None'."
+  },
+  "fixture": false
+}

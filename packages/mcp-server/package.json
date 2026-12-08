@@ -1,0 +1,41 @@
+{
+  "name": "zero-budget-mcp",
+  "version": "1.0.0",
+  "description": "Optional MCP server for ZeroBudget: deterministic cost, budget, eligibility, scaling and evidence tools over a source-cited provider catalog.",
+  "license": "MIT",
+  "type": "module",
+  "mcpName": "io.github.bloxy-studios/zero-budget",
+  "bin": {
+    "zero-budget-mcp": "./dist/zero-budget-mcp.mjs",
+    "zerobudget": "./dist/zerobudget.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bloxy-studios/zero-budget.git",
+    "directory": "packages/mcp-server"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "free-tier",
+    "cloud-cost",
+    "finops",
+    "agent-skills"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@zero-budget/core": "workspace:*",
+    "@zero-budget/provider-catalog": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

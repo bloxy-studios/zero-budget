@@ -1,0 +1,32 @@
+name: Incorrect pricing or quota
+description: A catalog record or skill answer states a price, quota or term that the official source contradicts.
+title: 'pricing: <provider> <plan> — <what is wrong>'
+labels: [catalog, pricing]
+body:
+  - type: input
+    id: record
+    attributes: { label: Catalog record id (if known), placeholder: neon-postgres-free }
+  - type: textarea
+    id: wrong
+    attributes: { label: What is wrong?, description: Quote the current value and what the official page says. }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      {
+        label: Official source URL,
+        description: The provider's own pricing/docs/terms page. Blogs and aggregators are not accepted.,
+        placeholder: https://,
+      }
+    validations: { required: true }
+  - type: input
+    id: date
+    attributes: { label: Date you read the page (YYYY-MM-DD) }
+    validations: { required: true }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The source is the provider's own official page, and I have no undisclosed relationship with this provider.
+          required: true

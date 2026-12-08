@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@modelcontextprotocol/core@2.5.0'
+  - '@modelcontextprotocol/server@2.5.0'

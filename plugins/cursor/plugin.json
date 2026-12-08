@@ -1,0 +1,12 @@
+{
+  "name": "zero-budget",
+  "description": "Plan and verify the lowest-cost realistic way to build and run software: free tiers, self-hosting, AI inference costs and startup credits, with official sources, dates, hidden costs and budget verdicts.",
+  "version": "1.0.0",
+  "author": { "name": "bloxy-studios" },
+  "homepage": "https://github.com/bloxy-studios/zero-budget",
+  "repository": "https://github.com/bloxy-studios/zero-budget",
+  "license": "MIT",
+  "keywords": ["cost", "free-tier", "hosting", "cloud", "llm-cost", "startup-credits"],
+  "logo": "assets/icon.png",
+  "skills": "./skills/"
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "mistral-api-free-mode",
+  "provider": "Mistral AI",
+  "product": "Mistral API (La Plateforme / Studio)",
+  "plan": "Free mode",
+  "category": "ai-inference",
+  "website": "https://mistral.ai/",
+  "pricingClassification": "PAID",
+  "currency": "USD",
+  "fixedCharges": [],
+  "meters": [
+    {
+      "id": "api-requests",
+      "description": "Model API requests (e.g. chat completions) on Free mode",
+      "unit": "request",
+      "included": 0,
+      "quotaPeriod": "none",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Docs: 'Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage.' Requests fail with HTTP 402 (code 2314) until pay-as-you-go with prepaid credits is enabled or the org moves to Pro, Education or Team. Error glossary: on Free mode main chat models have a limit of 0 (429, code 1300)."
+    }
+  ],
+  "paymentMethodRequired": true,
+  "overagesPossible": null,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["text-generation", "api-keys", "workspaces"],
+  "limitations": [
+    "No API usage included in Free mode; the former free 'Experiment' API tier is not described in current official docs",
+    "Pay-as-you-go draws from prepaid credits",
+    "Rate limits are organization-level and shown only in the Admin Panel",
+    "Free plan on the pricing page covers Vibe/Studio chat ('Limited messages and web searches'), not API credits"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.mistral.ai/deployment/laplateforme/tier/",
+      "title": "Usage and rate limits | Mistral documentation",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.mistral.ai/resources/error-glossary",
+      "title": "Error glossary",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://mistral.ai/pricing/?currency=eur",
+      "title": "Mistral Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official docs (usage limits, error glossary) and pricing page",
+    "notes": "Current docs and error glossary say Free mode has no API usage. Third-party trackers and search snippets report older Mistral pages (Studio quickstart, a help-center article) still describing free API access with low limits; the quickstart URL returned 404 and these were not confirmed. Classified PAID for API usage on that basis."
+  },
+  "fixture": false
+}

@@ -1,0 +1,42 @@
+{
+  "name": "zero-budget-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ZeroBudget \u2014 Build more. Spend less. Evidence-driven cost optimization skill, deterministic engine and MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.2.2",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "pnpm --filter @zero-budget/core build && node scripts/build-catalog.mjs && node scripts/build-schemas.mjs && node scripts/build-snapshot.mjs && node scripts/bundle.mjs",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "catalog:build": "node scripts/build-catalog.mjs",
+    "catalog:validate": "node scripts/validate-catalog.mjs",
+    "catalog:stale": "node scripts/stale-report.mjs",
+    "schemas:build": "node scripts/build-schemas.mjs",
+    "skill:validate": "node scripts/validate-skill.mjs",
+    "dist": "python3 scripts/build_dist.py",
+    "dist:verify": "python3 scripts/verify_dist.py",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm catalog:validate && pnpm skill:validate",
+    "generated:check": "pnpm build && git diff --exit-code -- schemas packages/provider-catalog/src/catalog.generated.json zero-budget/references/catalog-snapshot.md zero-budget/scripts/zerobudget.mjs plugins/claude-code/zero-budget-mcp/server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

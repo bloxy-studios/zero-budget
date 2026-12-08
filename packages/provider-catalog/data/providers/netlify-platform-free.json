@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "netlify-platform-free",
+  "provider": "Netlify",
+  "product": "Platform",
+  "plan": "Free",
+  "category": "static-hosting",
+  "website": "https://www.netlify.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "credits",
+      "description": "Netlify credits (shared pool for deploys, bandwidth, requests, compute, AI)",
+      "unit": "other",
+      "included": 300,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Free plan: 300 credits/month, hard limit, no credit purchase or auto-recharge. When exhausted, all web projects are paused until the next cycle."
+    },
+    {
+      "id": "production-deploys",
+      "description": "Successful production deploys",
+      "unit": "other",
+      "included": null,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "15 credits each. Draws from the shared 300 credits/month pool (hard limit); when credits are used up, all projects are paused and show 'Site not available'. Failed deploys and rollbacks do not consume credits."
+    },
+    {
+      "id": "bandwidth",
+      "description": "Bandwidth",
+      "unit": "GB-transferred",
+      "included": null,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "20 credits per GB. Draws from the shared 300 credits/month pool (hard limit); when credits are used up, all projects are paused and show 'Site not available'."
+    },
+    {
+      "id": "web-requests",
+      "description": "Web requests",
+      "unit": "request",
+      "included": null,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "2 credits per 10,000 requests. Draws from the shared 300 credits/month pool (hard limit); when credits are used up, all projects are paused and show 'Site not available'."
+    },
+    {
+      "id": "compute",
+      "description": "Compute (Functions, Agent Runners, Database)",
+      "unit": "GB-hour",
+      "included": null,
+      "quotaPeriod": "month",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "10 credits per GB-hour (Server compute: 3 credits per GB-hour). Draws from the shared 300 credits/month pool (hard limit); when credits are used up, all projects are paused and show 'Site not available'."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": [
+    "static-sites",
+    "serverless-functions",
+    "forms",
+    "preview-deployments",
+    "git-integration",
+    "ai-gateway"
+  ],
+  "limitations": [
+    "Credit-based: 300 credits/month hard cap; all sites pause when exhausted",
+    "Each production deploy costs 15 credits (max 20 deploys/month if nothing else is used)",
+    "Bandwidth costs 20 credits/GB, so bandwidth alone caps out at 15 GB/month"
+  ],
+  "sources": [
+    {
+      "url": "https://www.netlify.com/pricing/",
+      "title": "Netlify pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/",
+      "title": "How credits work",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Netlify pricing page and credits documentation",
+    "notes": "Per-resource meters have included=null because allowances come from the shared credit pool; derived figures in limitations are simple division (300/15, 300/20). Form submissions are free and unlimited on credit-based plans. Payment-method requirement, concurrent builds and commercial-use terms are not stated on fetched pages."
+  },
+  "fixture": false
+}

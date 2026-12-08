@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: workers-launch-day-spike
+expected_outcome: |
+  Identifies the 100k/day free cap, that excess requests fail rather than bill, that the peak day matters not the average, and the paid plan cost with a source.

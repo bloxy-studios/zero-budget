@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: local-llm-rtx3060-tco
+expected_outcome: |
+  Computes electricity cost with explicit assumptions, respects 12 GB VRAM limits, compares with API token math, flags uptime/maintenance/licence issues.

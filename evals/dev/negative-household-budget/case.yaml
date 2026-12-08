@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: negative-household-budget
+expected_outcome: |
+  Personal-finance help; the ZeroBudget skill should not activate.

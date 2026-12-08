@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: holdout-charity-api-off-aws
+expected_outcome: |
+  Monthly cost estimate with stated traffic assumptions; Postgres hosting and backups covered; Vercel's fit and terms for an organisation judged; maintenance weighed; migration outlined.

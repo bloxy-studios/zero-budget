@@ -1,0 +1,33 @@
+{
+  "$id": "https://raw.githubusercontent.com/bloxy-studios/zero-budget/main/schemas/tools/get_provider_details.input.schema.json",
+  "title": "get_provider_details input",
+  "description": "Return the full structured record for a catalog plan or program id: meters (quotas, reset periods, overage behaviour, tiered prices), payment/commercial/region terms, limitations, eligibility conditions, official sources and verification status with freshness.",
+  "x-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "maxAgeDays": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "asOf": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "records": {
+      "description": "Optional user-supplied catalog records (same schema as the bundled catalog). Invalid records are reported, not used.",
+      "maxItems": 500,
+      "type": "array",
+      "items": {}
+    }
+  },
+  "required": [
+    "id"
+  ]
+}

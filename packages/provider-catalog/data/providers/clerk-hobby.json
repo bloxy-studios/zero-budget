@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "clerk-hobby",
+  "provider": "Clerk",
+  "product": "Clerk Authentication",
+  "plan": "Hobby (Free)",
+  "category": "authentication",
+  "website": "https://clerk.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "monthly-retained-users",
+      "description": "Monthly retained users (MRU) per app",
+      "unit": "MAU",
+      "included": 50000,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Clerk meters 'monthly retained users', not raw MAU. Pro ($25/mo, or $20/mo annual) adds $0.02/mo per MRU beyond 50,000."
+    },
+    {
+      "id": "monthly-retained-orgs",
+      "description": "Monthly retained organizations (MRO) per app",
+      "unit": "other",
+      "included": 100,
+      "quotaPeriod": "month",
+      "overage": "requires-upgrade",
+      "pricing": null,
+      "notes": "Above 100 MRO requires the B2B Authentication add-on."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "allowed",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": null
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["hosted-auth", "prebuilt-ui", "social-login", "organizations", "custom-domain"],
+  "limitations": [
+    "Clerk branding cannot be removed",
+    "Fixed 7-day session lifetime; up to 3 social connections",
+    "Up to 3 dashboard seats; up to 20 members per Organization",
+    "Pricing page does not address commercial use; Terms grant use for the customer's 'internal business purposes' and its own customers/end users"
+  ],
+  "sources": [
+    {
+      "url": "https://clerk.com/pricing",
+      "title": "Clerk Pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://clerk.com/terms",
+      "title": "Clerk Terms of Service",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official pricing page and terms",
+    "notes": "commercialUse set to 'allowed' because the Terms contemplate business use and nothing restricts the Hobby plan; no explicit statement about free-plan commercial use."
+  },
+  "fixture": false
+}

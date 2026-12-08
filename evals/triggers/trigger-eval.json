@@ -1,0 +1,82 @@
+[
+  {
+    "query": "i built a little flashcard app for my class in react + express + postgres, want to put it online for like 200 classmates but i have literally no money and no credit card. where can i host it without getting a surprise bill?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our AWS bill jumped to $1,900 last month — mostly an m5.2xlarge RDS instance we barely use, NAT gateway charges, and CloudWatch logs. Can you go through it and tell me what to cut first?",
+    "should_trigger": true
+  },
+  {
+    "query": "We're about to add GPT-style summarization to our note-taking SaaS, ~40k summaries a day at ~3k tokens each. Which model/provider combo keeps this under $500/month?",
+    "should_trigger": true
+  },
+  {
+    "query": "Am I eligible for Google for Startups cloud credits? We're a 2-person company in Kenya, incorporated 8 months ago, bootstrapped, no investors.",
+    "should_trigger": true
+  },
+  {
+    "query": "compare neon vs supabase vs turso free tiers for a side project that'll have maybe 2GB of data in a year",
+    "should_trigger": true
+  },
+  {
+    "query": "Is it actually cheaper to run Llama 3 70B on a rented GPU than to pay per token for an API if we do about 5M tokens a day?",
+    "should_trigger": true
+  },
+  {
+    "query": "I need a free tier for transactional email (password resets, receipts) for a commercial app with ~3k signups a month. what are the gotchas?",
+    "should_trigger": true
+  },
+  {
+    "query": "planning my hackathon project for a shipping-tracker PWA with push notifications and a small database — what's the cheapest way to keep it running after the hackathon ends?",
+    "should_trigger": true
+  },
+  {
+    "query": "we got $5k in Azure credits through a startup program. how do I architect so we're not stuck with a huge bill when they expire in a year?",
+    "should_trigger": true
+  },
+  {
+    "query": "my vercel bill went from 0 to $87 because of image optimization and bandwidth on my portfolio after a post went viral. how do i stop this from happening again",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me write a personal monthly budget spreadsheet — I make $4,100 after tax and want to pay off a $6k credit card faster.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Python script that reads our exported AWS Cost and Usage Report CSV and plots daily spend per service with matplotlib.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain how Postgres connection pooling works with PgBouncer in transaction mode and when prepared statements break.",
+    "should_trigger": false
+  },
+  {
+    "query": "Draft an investor update email for our seed-stage startup: MRR grew 14% to $22k, burn is $38k/month, runway 16 months.",
+    "should_trigger": false
+  },
+  {
+    "query": "What's the time complexity difference between a binary heap and a Fibonacci heap for decrease-key, and when does it matter in Dijkstra?",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a GitHub Actions workflow that runs pytest on push and caches pip dependencies for our Django repo.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Kubernetes pods keep getting OOMKilled after the last deploy; memory limit is 512Mi. How do I debug this?",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you compare the iPhone 17 and Pixel 11 on price and battery life? I'm on a tight budget this year.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the pricing page copy for our SaaS: three tiers (Free, Pro $19, Team $49) with feature bullets.",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I write a Terraform module that creates an S3 bucket with versioning and a lifecycle rule to move objects to Glacier after 90 days?",
+    "should_trigger": false
+  }
+]

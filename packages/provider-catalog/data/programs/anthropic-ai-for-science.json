@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "anthropic-ai-for-science",
+  "provider": "Anthropic",
+  "program": "Anthropic AI for Science Program",
+  "category": "developer-program",
+  "website": "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": null,
+    "description": "Free Claude API credits for researchers on high-impact scientific projects (particular focus on biology and life sciences; now welcoming natural sciences and math). Amount conflicts across official sources: support article says 'up to $20,000 in API credits ... for a 6-month period'; Anthropic's 27 Aug 2026 announcement says 'up to $50,000 in credits per project'. Credits cover API use of the standard model suite only."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Application form states credits are offered to qualified nonprofit and academic researchers 'unless specified otherwise'; the Aug 2026 announcement says 'Any researcher is eligible to apply'. Selection is based on scientific credentials, potential impact of the proposed research, and AI's ability to meaningfully accelerate the work.",
+      "source": "https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Research must be on scientific topics Anthropic considers high priority (support article: researchers in academia and nonprofit organizations working on such topics).",
+      "source": "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "Credits are for API use only and do not apply to the Claude web app",
+    "No access to non-standard or non-public models; no fine-tuning access via API",
+    "No exemption from the Usage Policy",
+    "Applications evaluated monthly (support article: first Monday of each month); unapproved applicants do not receive individual responses",
+    "Support article states a 6-month credit period; the newer announcement does not state a duration"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program",
+      "title": "Anthropic's AI for Science Program (Help Center)",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.anthropic.com/news/expanding-support-for-scientists",
+      "title": "Expanding our support for scientists",
+      "type": "announcement",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform",
+      "title": "Application Form - Anthropic's AI for Science Program",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "partially-verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of Anthropic Help Center article, Anthropic news post (27 Aug 2026), and the live official application form",
+    "notes": "Official sources conflict on credit amount ($20,000 vs $50,000 per project), duration (6 months vs unstated), and eligibility breadth (academic/nonprofit vs any researcher); creditAmount and validityDays left null. Form was accepting responses on 2026-12-08. Category 'developer-program' used because the enum has no research category. Anthropic's Claude Startups program was NOT recorded: its page states the current cohort is full and new applications are not being accepted."
+  },
+  "fixture": false
+}

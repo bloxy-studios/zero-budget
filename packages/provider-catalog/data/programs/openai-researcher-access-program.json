@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "openai-researcher-access-program",
+  "provider": "OpenAI",
+  "program": "OpenAI Researcher Access Program",
+  "category": "developer-program",
+  "website": "https://openai.com/form/researcher-access-program/",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": 365,
+    "description": "Up to $1,000 of OpenAI API credits for research on responsible AI deployment, risk mitigation, and societal impacts (e.g. alignment, fairness, misuse potential, economic impacts). Credits valid 12 months (for Japanese users, grants dated after 13 Nov 2026 are valid 180 days) and usable on publicly available models."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://openai.smapply.org/prog/openai_researcher_access_program/",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Researcher(s) must have an active affiliation with an academic institution or other research organization, or be a nonprofit conducting research activities (not operational support).",
+      "source": "https://help.openai.com/en/articles/10139500-researcher-access-program-faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Applicants must be based in countries supported by the OpenAI API (list not enumerated on the program pages).",
+      "source": "https://help.openai.com/en/articles/10139500-researcher-access-program-faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Research must study areas related to the responsible deployment of AI, risk mitigation, and societal impacts.",
+      "source": "https://openai.com/form/researcher-access-program/"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "Maximum award $1,000",
+    "Credits expire 12 months after grant (180 days for qualifying Japan grants) and cannot be extended, renewed, or reinstated",
+    "Credits cannot be moved to a new account or institution; affiliation change requires a new application",
+    "Applications reviewed quarterly (March, June, September, December); credits arrive about 4-6 weeks after decision",
+    "Application portal is hosted on SurveyMonkey Apply and requires an account"
+  ],
+  "sources": [
+    {
+      "url": "https://openai.com/form/researcher-access-program/",
+      "title": "Researcher Access Program application",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/10139500-researcher-access-program-faq",
+      "title": "Researcher Access Program FAQ",
+      "type": "terms",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official OpenAI program page and Help Center FAQ",
+    "notes": "FAQ states applications can be submitted at any time of year. OpenAI's startup API credits are only available via partner VCs (no direct application), so the startup offering was not recorded. Payment-method requirement not stated."
+  },
+  "fixture": false
+}

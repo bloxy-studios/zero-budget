@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "google-for-startups-cloud-start",
+  "provider": "Google Cloud",
+  "program": "Google for Startups Cloud Program - Start tier",
+  "category": "startup-credits",
+  "website": "https://cloud.google.com/startup",
+  "pricingClassification": "CREDIT_BASED",
+  "benefit": {
+    "creditAmount": null,
+    "currency": "USD",
+    "validityDays": 365,
+    "description": "Start tier: up to $2,000 USD in Google Cloud credits, valid for one year, plus $200 Google Skills credits; Google Workspace Business Plus at no extra cost for 12 months for new signups. Funded tiers (not this record): Scale tier up to $200,000 USD over two years (Year 1: 100% up to $100,000; Year 2: 20% up to an additional $100,000) and Scale AI up to $350,000 USD (Year 1 for AI-first startups: 100% up to $250,000), for startups with verifiable Pre-Seed to Series A funding."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://cloud.google.com/startup/apply",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "companyAgeMonths",
+      "operator": "lte",
+      "value": 24,
+      "description": "Founded within the last 24 months.",
+      "source": "https://cloud.google.com/startup/benefits"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Technology startup planning to seek venture funding soon, with a working MVP and a clear business model; must demonstrate a well-defined product roadmap and a clear vision for market disruption.",
+      "source": "https://cloud.google.com/startup/benefits"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must not yet have received Google Cloud credits (beyond the free trial).",
+      "source": "https://cloud.google.com/startup/benefits"
+    },
+    {
+      "field": "hasBusinessEmail",
+      "operator": "eq",
+      "value": true,
+      "description": "Company website domain must match the applicant's email domain, and the GCP account and billing account must be owned and administered by a user on that company domain.",
+      "source": "https://cloud.google.com/startup/faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must apply with an 18-character Google Cloud billing account ID; credits are deposited into that billing account.",
+      "source": "https://cloud.google.com/startup/faq"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Not accepted: companies that have IPO'd or been acquired, educational institutions, government entities, nonprofits, personal blogs or content, dev shops, consultancies or agencies, cryptocurrency mining companies, or companies distributing tokens contrary to regulatory guidance in their jurisdiction.",
+      "source": "https://cloud.google.com/startup/benefits"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "Credits valid for one year",
+    "Credits apply only to Google-owned first-party Google Cloud Platform products billed pay-as-you-go/consumption; subscription, pre-pay, annual-license products and all third-party products (incl. Marketplace and Model Garden 3P offerings) are excluded",
+    "Third-party models are billed directly and not covered by program credits",
+    "Credits may only be used by the original applicant and cannot be shared, split, or resold",
+    "Workspace benefit: company domain must not have been subscribed to a paid Google Workspace plan within 90 days of applying",
+    "Acceptance is at Google Cloud's sole discretion; prior-year enrollment does not guarantee re-enrollment",
+    "Scale/Scale AI tiers require verifiable Pre-Seed/Seed (within 5 years) or Series A (within 12 months) venture funding, founding within 5 years, and not more than $5,000 in prior Google Cloud credits; non-venture funding (grants, crowdfunding, friends & family, bank loans, private equity) does not qualify for Scale"
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/startup/benefits",
+      "title": "Startups program eligibility and benefits",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://cloud.google.com/startup/faq",
+      "title": "Google for Startups Cloud Program FAQ",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://cloud.google.com/startup",
+      "title": "Google for Startups Cloud Program",
+      "type": "announcement",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official benefits page and FAQ (HTML retrieved and read directly)",
+    "notes": "paymentMethodRequired is null: the FAQ requires a Google Cloud billing account ID but does not explicitly state a payment method requirement. Search snippets of an older cached apply page showed different Start criteria (founded within 5 years, credits valid 2 years); the current benefits page (24 months / one year) is recorded. Apply URL requires Google sign-in."
+  },
+  "fixture": false
+}

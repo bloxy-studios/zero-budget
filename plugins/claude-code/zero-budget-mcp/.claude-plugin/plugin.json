@@ -1,0 +1,11 @@
+{
+  "name": "zero-budget-mcp",
+  "version": "1.0.0",
+  "description": "Optional MCP server for ZeroBudget: offline, deterministic tools for tiered cost calculation, budget checks with expiring credits, startup-credit eligibility, scaling thresholds, evidence validation and cost reports. No telemetry, no network by default.",
+  "author": { "name": "bloxy-studios", "url": "https://github.com/bloxy-studios" },
+  "homepage": "https://github.com/bloxy-studios/zero-budget",
+  "repository": "https://github.com/bloxy-studios/zero-budget",
+  "license": "MIT",
+  "keywords": ["mcp", "free-tier", "cloud-cost", "finops"],
+  "icon": "./.claude-plugin/icon.png"
+}

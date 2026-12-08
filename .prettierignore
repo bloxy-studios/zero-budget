@@ -1,0 +1,13 @@
+dist/
+node_modules/
+coverage/
+pnpm-lock.yaml
+zero-budget/scripts/zerobudget.mjs
+plugins/claude-code/zero-budget-mcp/server/
+packages/provider-catalog/src/catalog.generated.json
+schemas/
+evals/results/
+evals/dev/
+evals/holdout/
+build/
+*.md

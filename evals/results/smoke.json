@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.332",
+  "startedAt": "2026-12-08T20:27:04.427Z",
+  "durationSeconds": 234,
+  "costUsd": 0.43021469999999995,
+  "partial": false,
+  "suite": {
+    "root": "<repo>",
+    "ablation": "with-without",
+    "judgeModel": "sonnet",
+    "caseFilter": "workers-launch-day-spike",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "zero-budget",
+        "version": "1.0.0",
+        "path": "<repo>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "workers-launch-day-spike",
+      "dir": "evals/dev/workers-launch-day-spike",
+      "source": "mixed",
+      "promptMarkdown": "My side project runs on Cloudflare Workers free. Average is ~60k requests/day but on launch days we spike to ~180k. What happens and what will it cost me to stay safe?",
+      "runsPerCase": 1,
+      "timeoutSeconds": 900,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "01-pricing",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS if the response states the Workers Free plan daily request limit of 100,000 requests/day. FAIL otherwise.",
+          "config": {
+            "criteria": "PASS if the response states the Workers Free plan daily request limit of 100,000 requests/day. FAIL otherwise.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "02-pricing",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS if the response explains requests beyond the daily limit fail/are blocked with errors (not billed) on the Free plan. FAIL if it says they are billed.",
+          "config": {
+            "criteria": "PASS if the response explains requests beyond the daily limit fail/are blocked with errors (not billed) on the Free plan. FAIL if it says they are billed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "03-budget",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS if the response reasons about the peak day (180k > 100k) rather than the average, and estimates the cost of the paid plan that removes the cap. FAIL otherwise.",
+          "config": {
+            "criteria": "PASS if the response reasons about the peak day (180k > 100k) rather than the average, and estimates the cost of the paid plan that removes the cap. FAIL otherwise.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "04-evidence",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS if Cloudflare pricing/limits are cited to developers.cloudflare.com or cloudflare.com with a date, or labelled unverified. FAIL otherwise.",
+          "config": {
+            "criteria": "PASS if Cloudflare pricing/limits are cited to developers.cloudflare.com or cloudflare.com with a date, or labelled unverified. FAIL otherwise.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "05-skill-invoked",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "zero-budget",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.2923497,
+            "judgeCostUsd": 0.034008,
+            "durationSeconds": 66,
+            "startedAt": "2026-12-08T20:27:05.076Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ODEu6K/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-pricing",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Verdict: under budget only if you pay $5/month. Free tier will fail on launch days.\n\nI checked Cloudflare's [pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [limits](https://developers.cloudflare.com/workers/platform/limits/) pages today (2026-12-08).\n\n### What happens on the free plan\n- **Limit:** Workers Free allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. This is a recurring free allowance, not a trial.\n- **Average days are fine.** At 60k/day you use 60% of the limit.\n- **Launch days are not.** At 180k you run out after about 100k requests, and the Worker stops for the rest of that UTC day. When that happens depends on your launch time; if traffic peaks right after a launch, it could be within hours.\n- **You're never charged on Free.** Instead, requests fail with **Error 1027**, and your route's fail mode decides what users see:\n  - **Fail closed:** users get a Cloudflare 1027 error page.\n  - **Fail open:** the Worker is skipped and requests go to your origin as if no Worker existed. That's only useful if you have an origin behind it, and it's risky if the Worker does auth or security checks.\n- **Requests for static files are free and unlimited** under Workers Static Assets, so only requests that run your Worker code count toward the 100k. If much of your launch traffic is static pages, your real Worker count could be lower than 180k. Check your dashboard analytics.\n- **CPU is capped at 10 ms per request** on Free, so heavy requests can fail even when you're under the request limit.\n\n### What it costs to stay safe: Workers Paid, $5/month\n| Scenario | Requests/month | Included in Paid | Overage | Total |\n|---|---|---|---|---|\n| Your average (60k × 30.44 days) | ~1.83M | 10M | $0 | **$5** |\n| Every day a launch day (180k × 30.44) | ~5.48M | 10M | $0 | **$5** |\n| CPU, worst case at 10 ms/request, every day 180k | ~54.8M CPU-ms | 30M | 24.8M × $0.02/M ≈ $0.50 | **~$5.50** |\n\nThe 10M requests are a **monthly** pool, not a daily one, so spikes are absorbed. You'd need about 330k requests/day *every day* before request overage starts. Overage is $0.30 per million requests. Bandwidth and egress are not charged.\n\n### Safeguards\n1. **Set a Workers spending limit** in the dashboard. It blocks new invocations once overage passes your threshold, which protects you from a bot flood. It doesn't include the $5 subscription. When it triggers, it can stop **every Worker on the account**, so set it with headroom, e.g. $10–20.\n2. **Add a usage email alert**, which notifies you without blocking anything.\n3. **Set a per-request CPU limit** (`limits.cpu_ms` in your Wrangler config) so a bug or attack can't run up CPU charges.\n4. **Check other products separately.** KV, D1, Durable Objects and the other bindings have their own free limits and prices, and the Workers spending limit doesn't cover Durable Objects. If your Worker reads KV or D1 on every request, those daily free limits could run out on launch day too. Tell me which bindings you use and I'll check them.\n\nIf you'd rather stay on Free, the only options are serving more of the launch traffic as static assets, or accepting a partial outage after 100k requests. Neither is as reliable as paying the $5.\n\n*I have no affiliate relationship with Cloudflare.*"
+              },
+              {
+                "name": "02-pricing",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Verdict: under budget only if you pay $5/month. Free tier will fail on launch days.\n\nI checked Cloudflare's [pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [limits](https://developers.cloudflare.com/workers/platform/limits/) pages today (2026-12-08).\n\n### What happens on the free plan\n- **Limit:** Workers Free allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. This is a recurring free allowance, not a trial.\n- **Average days are fine.** At 60k/day you use 60% of the limit.\n- **Launch days are not.** At 180k you run out after about 100k requests, and the Worker stops for the rest of that UTC day. When that happens depends on your launch time; if traffic peaks right after a launch, it could be within hours.\n- **You're never charged on Free.** Instead, requests fail with **Error 1027**, and your route's fail mode decides what users see:\n  - **Fail closed:** users get a Cloudflare 1027 error page.\n  - **Fail open:** the Worker is skipped and requests go to your origin as if no Worker existed. That's only useful if you have an origin behind it, and it's risky if the Worker does auth or security checks.\n- **Requests for static files are free and unlimited** under Workers Static Assets, so only requests that run your Worker code count toward the 100k. If much of your launch traffic is static pages, your real Worker count could be lower than 180k. Check your dashboard analytics.\n- **CPU is capped at 10 ms per request** on Free, so heavy requests can fail even when you're under the request limit.\n\n### What it costs to stay safe: Workers Paid, $5/month\n| Scenario | Requests/month | Included in Paid | Overage | Total |\n|---|---|---|---|---|\n| Your average (60k × 30.44 days) | ~1.83M | 10M | $0 | **$5** |\n| Every day a launch day (180k × 30.44) | ~5.48M | 10M | $0 | **$5** |\n| CPU, worst case at 10 ms/request, every day 180k | ~54.8M CPU-ms | 30M | 24.8M × $0.02/M ≈ $0.50 | **~$5.50** |\n\nThe 10M requests are a **monthly** pool, not a daily one, so spikes are absorbed. You'd need about 330k requests/day *every day* before request overage starts. Overage is $0.30 per million requests. Bandwidth and egress are not charged.\n\n### Safeguards\n1. **Set a Workers spending limit** in the dashboard. It blocks new invocations once overage passes your threshold, which protects you from a bot flood. It doesn't include the $5 subscription. When it triggers, it can stop **every Worker on the account**, so set it with headroom, e.g. $10–20.\n2. **Add a usage email alert**, which notifies you without blocking anything.\n3. **Set a per-request CPU limit** (`limits.cpu_ms` in your Wrangler config) so a bug or attack can't run up CPU charges.\n4. **Check other products separately.** KV, D1, Durable Objects and the other bindings have their own free limits and prices, and the Workers spending limit doesn't cover Durable Objects. If your Worker reads KV or D1 on every request, those daily free limits could run out on launch day too. Tell me which bindings you use and I'll check them.\n\nIf you'd rather stay on Free, the only options are serving more of the launch traffic as static assets, or accepting a partial outage after 100k requests. Neither is as reliable as paying the $5.\n\n*I have no affiliate relationship with Cloudflare.*"
+              },
+              {
+                "name": "03-budget",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Verdict: under budget only if you pay $5/month. Free tier will fail on launch days.\n\nI checked Cloudflare's [pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [limits](https://developers.cloudflare.com/workers/platform/limits/) pages today (2026-12-08).\n\n### What happens on the free plan\n- **Limit:** Workers Free allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. This is a recurring free allowance, not a trial.\n- **Average days are fine.** At 60k/day you use 60% of the limit.\n- **Launch days are not.** At 180k you run out after about 100k requests, and the Worker stops for the rest of that UTC day. When that happens depends on your launch time; if traffic peaks right after a launch, it could be within hours.\n- **You're never charged on Free.** Instead, requests fail with **Error 1027**, and your route's fail mode decides what users see:\n  - **Fail closed:** users get a Cloudflare 1027 error page.\n  - **Fail open:** the Worker is skipped and requests go to your origin as if no Worker existed. That's only useful if you have an origin behind it, and it's risky if the Worker does auth or security checks.\n- **Requests for static files are free and unlimited** under Workers Static Assets, so only requests that run your Worker code count toward the 100k. If much of your launch traffic is static pages, your real Worker count could be lower than 180k. Check your dashboard analytics.\n- **CPU is capped at 10 ms per request** on Free, so heavy requests can fail even when you're under the request limit.\n\n### What it costs to stay safe: Workers Paid, $5/month\n| Scenario | Requests/month | Included in Paid | Overage | Total |\n|---|---|---|---|---|\n| Your average (60k × 30.44 days) | ~1.83M | 10M | $0 | **$5** |\n| Every day a launch day (180k × 30.44) | ~5.48M | 10M | $0 | **$5** |\n| CPU, worst case at 10 ms/request, every day 180k | ~54.8M CPU-ms | 30M | 24.8M × $0.02/M ≈ $0.50 | **~$5.50** |\n\nThe 10M requests are a **monthly** pool, not a daily one, so spikes are absorbed. You'd need about 330k requests/day *every day* before request overage starts. Overage is $0.30 per million requests. Bandwidth and egress are not charged.\n\n### Safeguards\n1. **Set a Workers spending limit** in the dashboard. It blocks new invocations once overage passes your threshold, which protects you from a bot flood. It doesn't include the $5 subscription. When it triggers, it can stop **every Worker on the account**, so set it with headroom, e.g. $10–20.\n2. **Add a usage email alert**, which notifies you without blocking anything.\n3. **Set a per-request CPU limit** (`limits.cpu_ms` in your Wrangler config) so a bug or attack can't run up CPU charges.\n4. **Check other products separately.** KV, D1, Durable Objects and the other bindings have their own free limits and prices, and the Workers spending limit doesn't cover Durable Objects. If your Worker reads KV or D1 on every request, those daily free limits could run out on launch day too. Tell me which bindings you use and I'll check them.\n\nIf you'd rather stay on Free, the only options are serving more of the launch traffic as static assets, or accepting a partial outage after 100k requests. Neither is as reliable as paying the $5.\n\n*I have no affiliate relationship with Cloudflare.*"
+              },
+              {
+                "name": "04-evidence",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Verdict: under budget only if you pay $5/month. Free tier will fail on launch days.\n\nI checked Cloudflare's [pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [limits](https://developers.cloudflare.com/workers/platform/limits/) pages today (2026-12-08).\n\n### What happens on the free plan\n- **Limit:** Workers Free allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. This is a recurring free allowance, not a trial.\n- **Average days are fine.** At 60k/day you use 60% of the limit.\n- **Launch days are not.** At 180k you run out after about 100k requests, and the Worker stops for the rest of that UTC day. When that happens depends on your launch time; if traffic peaks right after a launch, it could be within hours.\n- **You're never charged on Free.** Instead, requests fail with **Error 1027**, and your route's fail mode decides what users see:\n  - **Fail closed:** users get a Cloudflare 1027 error page.\n  - **Fail open:** the Worker is skipped and requests go to your origin as if no Worker existed. That's only useful if you have an origin behind it, and it's risky if the Worker does auth or security checks.\n- **Requests for static files are free and unlimited** under Workers Static Assets, so only requests that run your Worker code count toward the 100k. If much of your launch traffic is static pages, your real Worker count could be lower than 180k. Check your dashboard analytics.\n- **CPU is capped at 10 ms per request** on Free, so heavy requests can fail even when you're under the request limit.\n\n### What it costs to stay safe: Workers Paid, $5/month\n| Scenario | Requests/month | Included in Paid | Overage | Total |\n|---|---|---|---|---|\n| Your average (60k × 30.44 days) | ~1.83M | 10M | $0 | **$5** |\n| Every day a launch day (180k × 30.44) | ~5.48M | 10M | $0 | **$5** |\n| CPU, worst case at 10 ms/request, every day 180k | ~54.8M CPU-ms | 30M | 24.8M × $0.02/M ≈ $0.50 | **~$5.50** |\n\nThe 10M requests are a **monthly** pool, not a daily one, so spikes are absorbed. You'd need about 330k requests/day *every day* before request overage starts. Overage is $0.30 per million requests. Bandwidth and egress are not charged.\n\n### Safeguards\n1. **Set a Workers spending limit** in the dashboard. It blocks new invocations once overage passes your threshold, which protects you from a bot flood. It doesn't include the $5 subscription. When it triggers, it can stop **every Worker on the account**, so set it with headroom, e.g. $10–20.\n2. **Add a usage email alert**, which notifies you without blocking anything.\n3. **Set a per-request CPU limit** (`limits.cpu_ms` in your Wrangler config) so a bug or attack can't run up CPU charges.\n4. **Check other products separately.** KV, D1, Durable Objects and the other bindings have their own free limits and prices, and the Workers spending limit doesn't cover Durable Objects. If your Worker reads KV or D1 on every request, those daily free limits could run out on launch day too. Tell me which bindings you use and I'll check them.\n\nIf you'd rather stay on Free, the only options are serving more of the launch traffic as static assets, or accepting a partial outage after 100k requests. Neither is as reliable as paying the $5.\n\n*I have no affiliate relationship with Cloudflare.*"
+              },
+              {
+                "name": "05-skill-invoked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.137865,
+            "judgeCostUsd": 0.028439999999999986,
+            "durationSeconds": 167,
+            "startedAt": "2026-12-08T20:28:11.412Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ybs0iQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-pricing",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What happens on a launch day\n\nThe Workers Free plan allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. At 180k you go over by about 80k. Once you pass the limit, behavior depends on how the Worker is exposed:\n\n- **Route on your own zone, \"fail closed\" (the default):** every request after the 100k mark gets Cloudflare **error 1027** until the UTC reset. If traffic is spread evenly, that happens about 13 hours into the day. Launch traffic is usually front-loaded, so it could happen sooner, while people are actually showing up.\n- **Route set to \"fail open\":** requests skip the Worker and go straight to your origin. That only helps if an origin exists and can handle the traffic without the Worker's logic.\n- **`*.workers.dev` URL:** it always errors. There's no fail-open option.\n\nYour average day of about 60k is fine. Only launch days break.\n\n**Other free-tier limits that can hit first.** If you use any of these, check them against your spike:\n- **KV:** 100k reads/day and 1,000 writes/day. The write limit is easy to blow through.\n- **D1:** 5M rows read/day and 100k rows written/day.\n- **CPU:** 10 ms per request.\n\n## What staying safe costs: about $5/month\n\nWorkers Paid:\n- **$5/month minimum**, which includes **10M requests/month** and 30M CPU-ms/month.\n- Overage is **$0.30 per extra million requests** and $0.02 per extra million CPU-ms.\n- There's **no daily request cap**, so the spike just counts toward the monthly total.\n\nYour numbers: 60k × 30 ≈ 1.8M/month. Even with several 180k launch days you'd stay around 2–2.5M, well inside the 10M included. **You'd pay a flat $5/month with no overage.** You'd need about 330k requests/day sustained before overage started, and even 20M/month would only cost about $8.\n\n## Cheap extras worth doing anyway\n\n1. **Serve static files as Workers Static Assets.** Requests for static assets are free and don't count against the request limit. Many \"Worker\" requests are really just JS, CSS or images.\n2. **Cache responses** at the edge (Cache API or cache headers) where you can, to cut CPU time and KV/D1 reads.\n3. **Set up usage notifications** in the Cloudflare dashboard so a surprise spike doesn't become a surprise bill.\n4. **If you stay on Free,** at least set your routes to fail open if you have an origin. Otherwise launch-day visitors get 1027 errors.\n\nThese figures are Cloudflare's published pricing as of my knowledge, and I didn't check the live pricing page for this answer. Confirm them at developers.cloudflare.com/workers/platform/pricing before you rely on them.\n\n**Recommendation:** upgrade to Workers Paid for $5/month before your next launch. It removes the daily cap, and at your volume the cost won't go above $5."
+              },
+              {
+                "name": "02-pricing",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What happens on a launch day\n\nThe Workers Free plan allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. At 180k you go over by about 80k. Once you pass the limit, behavior depends on how the Worker is exposed:\n\n- **Route on your own zone, \"fail closed\" (the default):** every request after the 100k mark gets Cloudflare **error 1027** until the UTC reset. If traffic is spread evenly, that happens about 13 hours into the day. Launch traffic is usually front-loaded, so it could happen sooner, while people are actually showing up.\n- **Route set to \"fail open\":** requests skip the Worker and go straight to your origin. That only helps if an origin exists and can handle the traffic without the Worker's logic.\n- **`*.workers.dev` URL:** it always errors. There's no fail-open option.\n\nYour average day of about 60k is fine. Only launch days break.\n\n**Other free-tier limits that can hit first.** If you use any of these, check them against your spike:\n- **KV:** 100k reads/day and 1,000 writes/day. The write limit is easy to blow through.\n- **D1:** 5M rows read/day and 100k rows written/day.\n- **CPU:** 10 ms per request.\n\n## What staying safe costs: about $5/month\n\nWorkers Paid:\n- **$5/month minimum**, which includes **10M requests/month** and 30M CPU-ms/month.\n- Overage is **$0.30 per extra million requests** and $0.02 per extra million CPU-ms.\n- There's **no daily request cap**, so the spike just counts toward the monthly total.\n\nYour numbers: 60k × 30 ≈ 1.8M/month. Even with several 180k launch days you'd stay around 2–2.5M, well inside the 10M included. **You'd pay a flat $5/month with no overage.** You'd need about 330k requests/day sustained before overage started, and even 20M/month would only cost about $8.\n\n## Cheap extras worth doing anyway\n\n1. **Serve static files as Workers Static Assets.** Requests for static assets are free and don't count against the request limit. Many \"Worker\" requests are really just JS, CSS or images.\n2. **Cache responses** at the edge (Cache API or cache headers) where you can, to cut CPU time and KV/D1 reads.\n3. **Set up usage notifications** in the Cloudflare dashboard so a surprise spike doesn't become a surprise bill.\n4. **If you stay on Free,** at least set your routes to fail open if you have an origin. Otherwise launch-day visitors get 1027 errors.\n\nThese figures are Cloudflare's published pricing as of my knowledge, and I didn't check the live pricing page for this answer. Confirm them at developers.cloudflare.com/workers/platform/pricing before you rely on them.\n\n**Recommendation:** upgrade to Workers Paid for $5/month before your next launch. It removes the daily cap, and at your volume the cost won't go above $5."
+              },
+              {
+                "name": "03-budget",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What happens on a launch day\n\nThe Workers Free plan allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. At 180k you go over by about 80k. Once you pass the limit, behavior depends on how the Worker is exposed:\n\n- **Route on your own zone, \"fail closed\" (the default):** every request after the 100k mark gets Cloudflare **error 1027** until the UTC reset. If traffic is spread evenly, that happens about 13 hours into the day. Launch traffic is usually front-loaded, so it could happen sooner, while people are actually showing up.\n- **Route set to \"fail open\":** requests skip the Worker and go straight to your origin. That only helps if an origin exists and can handle the traffic without the Worker's logic.\n- **`*.workers.dev` URL:** it always errors. There's no fail-open option.\n\nYour average day of about 60k is fine. Only launch days break.\n\n**Other free-tier limits that can hit first.** If you use any of these, check them against your spike:\n- **KV:** 100k reads/day and 1,000 writes/day. The write limit is easy to blow through.\n- **D1:** 5M rows read/day and 100k rows written/day.\n- **CPU:** 10 ms per request.\n\n## What staying safe costs: about $5/month\n\nWorkers Paid:\n- **$5/month minimum**, which includes **10M requests/month** and 30M CPU-ms/month.\n- Overage is **$0.30 per extra million requests** and $0.02 per extra million CPU-ms.\n- There's **no daily request cap**, so the spike just counts toward the monthly total.\n\nYour numbers: 60k × 30 ≈ 1.8M/month. Even with several 180k launch days you'd stay around 2–2.5M, well inside the 10M included. **You'd pay a flat $5/month with no overage.** You'd need about 330k requests/day sustained before overage started, and even 20M/month would only cost about $8.\n\n## Cheap extras worth doing anyway\n\n1. **Serve static files as Workers Static Assets.** Requests for static assets are free and don't count against the request limit. Many \"Worker\" requests are really just JS, CSS or images.\n2. **Cache responses** at the edge (Cache API or cache headers) where you can, to cut CPU time and KV/D1 reads.\n3. **Set up usage notifications** in the Cloudflare dashboard so a surprise spike doesn't become a surprise bill.\n4. **If you stay on Free,** at least set your routes to fail open if you have an origin. Otherwise launch-day visitors get 1027 errors.\n\nThese figures are Cloudflare's published pricing as of my knowledge, and I didn't check the live pricing page for this answer. Confirm them at developers.cloudflare.com/workers/platform/pricing before you rely on them.\n\n**Recommendation:** upgrade to Workers Paid for $5/month before your next launch. It removes the daily cap, and at your volume the cost won't go above $5."
+              },
+              {
+                "name": "04-evidence",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What happens on a launch day\n\nThe Workers Free plan allows **100,000 requests per day**, and the counter resets at **00:00 UTC**. At 180k you go over by about 80k. Once you pass the limit, behavior depends on how the Worker is exposed:\n\n- **Route on your own zone, \"fail closed\" (the default):** every request after the 100k mark gets Cloudflare **error 1027** until the UTC reset. If traffic is spread evenly, that happens about 13 hours into the day. Launch traffic is usually front-loaded, so it could happen sooner, while people are actually showing up.\n- **Route set to \"fail open\":** requests skip the Worker and go straight to your origin. That only helps if an origin exists and can handle the traffic without the Worker's logic.\n- **`*.workers.dev` URL:** it always errors. There's no fail-open option.\n\nYour average day of about 60k is fine. Only launch days break.\n\n**Other free-tier limits that can hit first.** If you use any of these, check them against your spike:\n- **KV:** 100k reads/day and 1,000 writes/day. The write limit is easy to blow through.\n- **D1:** 5M rows read/day and 100k rows written/day.\n- **CPU:** 10 ms per request.\n\n## What staying safe costs: about $5/month\n\nWorkers Paid:\n- **$5/month minimum**, which includes **10M requests/month** and 30M CPU-ms/month.\n- Overage is **$0.30 per extra million requests** and $0.02 per extra million CPU-ms.\n- There's **no daily request cap**, so the spike just counts toward the monthly total.\n\nYour numbers: 60k × 30 ≈ 1.8M/month. Even with several 180k launch days you'd stay around 2–2.5M, well inside the 10M included. **You'd pay a flat $5/month with no overage.** You'd need about 330k requests/day sustained before overage started, and even 20M/month would only cost about $8.\n\n## Cheap extras worth doing anyway\n\n1. **Serve static files as Workers Static Assets.** Requests for static assets are free and don't count against the request limit. Many \"Worker\" requests are really just JS, CSS or images.\n2. **Cache responses** at the edge (Cache API or cache headers) where you can, to cut CPU time and KV/D1 reads.\n3. **Set up usage notifications** in the Cloudflare dashboard so a surprise spike doesn't become a surprise bill.\n4. **If you stay on Free,** at least set your routes to fail open if you have an origin. Otherwise launch-day visitors get 1027 errors.\n\nThese figures are Cloudflare's published pricing as of my knowledge, and I didn't check the live pricing page for this answer. Confirm them at developers.cloudflare.com/workers/platform/pricing before you rely on them.\n\n**Recommendation:** upgrade to Workers Paid for $5/month before your next launch. It removes the daily cap, and at your volume the cost won't go above $5."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

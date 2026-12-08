@@ -1,0 +1,10 @@
+# OpenAI / Codex skill metadata — schema per https://learn.chatgpt.com/docs/build-skills (checked 2026-12-08).
+interface:
+  display_name: 'ZeroBudget'
+  short_description: 'Lowest-cost stacks, verified'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#2F9E5B'
+  default_prompt: 'Use $zero-budget to plan the cheapest realistic infrastructure for my project and verify the pricing.'
+policy:
+  allow_implicit_invocation: true

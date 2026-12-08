@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: negative-investor-forecast
+expected_outcome: |
+  Revenue-forecast help; the ZeroBudget skill should not activate.

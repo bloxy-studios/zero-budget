@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "cloudflare-workers-free",
+  "provider": "Cloudflare",
+  "product": "Workers",
+  "plan": "Free",
+  "category": "serverless-compute",
+  "website": "https://workers.cloudflare.com/",
+  "pricingClassification": "RECURRING_FREE",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "requests",
+      "description": "Worker requests (Pages Functions requests count toward the same quota)",
+      "unit": "request",
+      "included": 100000,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Resets at 00:00 UTC. When exceeded, Cloudflare returns Error 1027; with fail-open routes the Worker is bypassed, with fail-closed routes a 1027 error page is shown."
+    },
+    {
+      "id": "cpu-time",
+      "description": "CPU time per invocation (HTTP request or Cron Trigger)",
+      "unit": "other",
+      "included": 10,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "10 ms of CPU time per invocation; a per-invocation ceiling, not a pooled allowance. Unit is milliseconds."
+    },
+    {
+      "id": "kv-reads",
+      "description": "Workers KV keys read",
+      "unit": "request",
+      "included": 100000,
+      "quotaPeriod": "day",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "KV: 'If you exceed any one of these limits, further operations of that type will fail with an error.' Writes/deletes/lists are 1,000/day each; 1 GB stored."
+    }
+  ],
+  "paymentMethodRequired": null,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "none-stated",
+    "durationDays": null,
+    "date": null,
+    "notes": null
+  },
+  "capabilities": ["javascript", "typescript", "wasm", "cron-triggers", "kv-storage", "edge-runtime"],
+  "limitations": [
+    "10 ms CPU time per invocation on Free",
+    "100,000 requests/day account-wide (shared with Pages Functions); Error 1027 when exceeded",
+    "128 MB memory per isolate; 50 subrequests per invocation",
+    "100 Workers and 5 Cron Triggers per account"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "title": "Workers pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "title": "Workers limits",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Cloudflare Workers pricing and limits docs",
+    "notes": "Payment method requirement for Workers Free and commercial-use terms not stated on the fetched pages; left null/unknown."
+  },
+  "fixture": false
+}

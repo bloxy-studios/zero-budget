@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../../schemas/program.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "program",
+  "id": "github-copilot-pro-free-teachers-maintainers",
+  "provider": "GitHub",
+  "program": "Free GitHub Copilot Pro for verified teachers and popular open-source maintainers",
+  "category": "developer-program",
+  "website": "https://docs.github.com/en/copilot/how-tos/manage-your-account/get-free-access-to-copilot-pro",
+  "pricingClassification": "CONDITIONAL_FREE",
+  "benefit": {
+    "creditAmount": null,
+    "currency": null,
+    "validityDays": null,
+    "description": "Free access to the GitHub Copilot Pro plan for (a) verified teachers on GitHub Education or (b) maintainers of popular open-source repositories. Eligibility is re-evaluated every month. Distinct from the student benefit: verified students receive the 'GitHub Copilot Student' plan via the Student Developer Pack, not Copilot Pro."
+  },
+  "acceptingApplications": true,
+  "applicationUrl": "https://docs.github.com/en/copilot/how-tos/manage-your-account/get-free-access-to-copilot-pro",
+  "deadline": null,
+  "eligibility": [
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Must EITHER be a verified teacher on GitHub Education OR be a maintainer of a popular open-source repository (GitHub does not publish the popularity threshold; eligibility is shown in Copilot settings).",
+      "source": "https://docs.github.com/en/copilot/how-tos/manage-your-account/get-free-access-to-copilot-pro"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "Teacher path: must be an educator, faculty member, or researcher; have a verifiable school-issued email address; upload documents proving school affiliation; and have a personal GitHub account.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher"
+    },
+    {
+      "field": "custom",
+      "operator": "eq",
+      "value": null,
+      "description": "GitHub re-evaluates eligibility every month; free access ends if criteria are no longer met.",
+      "source": "https://docs.github.com/en/copilot/how-tos/manage-your-account/get-free-access-to-copilot-pro"
+    }
+  ],
+  "paymentMethodRequired": null,
+  "limitations": [
+    "Eligibility re-evaluated monthly",
+    "Maintainer 'popular repository' criteria are not published",
+    "Users granted free access cannot cancel the plan",
+    "Copilot Pro plan quotas/limits apply"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/get-free-access-to-copilot-pro",
+      "title": "Access Copilot Pro for free as a teacher or open source maintainer",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher",
+      "title": "Apply to GitHub Education as a teacher",
+      "type": "eligibility",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack (Copilot Student offer)",
+      "type": "announcement",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official GitHub Docs (Copilot free access and teacher application articles)",
+    "notes": "No formal application for maintainers: eligibility is detected automatically and surfaced in Copilot settings. Payment-method requirement not stated. Not a cash credit."
+  },
+  "fixture": false
+}

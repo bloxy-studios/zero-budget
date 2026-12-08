@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Release must be built from committed sources
+        run: git diff --exit-code
+      - run: pnpm typecheck && pnpm lint && pnpm test && pnpm catalog:validate && pnpm skill:validate
+      - name: Tag matches manifest versions
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          for f in .claude-plugin/plugin.json packages/mcp-server/package.json plugins/openai/plugin.json plugins/cursor/plugin.json plugins/claude-code/zero-budget-mcp/.claude-plugin/plugin.json; do
+            node -e "const v=JSON.parse(require('fs').readFileSync('$f','utf8')).version; if(v!=='$V'){console.error('$f has '+v);process.exit(1)}"
+          done
+      - run: python3 scripts/build_dist.py && python3 scripts/verify_dist.py
+      - name: Create GitHub release with archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --title "ZeroBudget $GITHUB_REF_NAME" --notes-file CHANGELOG.md --verify-tag
+      # npm publication is OFF unless the repository owner explicitly enables it by setting the
+      # repository variable NPM_PUBLISH=true and adding an NPM_TOKEN secret.
+      - name: Publish MCP server to npm (opt-in)
+        if: vars.NPM_PUBLISH == 'true'
+        working-directory: packages/mcp-server
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public

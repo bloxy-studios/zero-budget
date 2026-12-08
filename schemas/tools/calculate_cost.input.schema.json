@@ -1,0 +1,396 @@
+{
+  "$id": "https://raw.githubusercontent.com/bloxy-studios/zero-budget/main/schemas/tools/calculate_cost.input.schema.json",
+  "title": "calculate_cost input",
+  "description": "Deterministically calculate monthly and annual cost of ONE plan for a monthly usage profile: free allowances per quota period (day/month/year/lifetime), graduated/volume/flat tiers, fixed fees, currency conversion with caller-supplied rates. Unknown usage, allowances or prices produce null (never zero) plus warnings. Supply planId (catalog) or an inline plan.",
+  "x-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "planId": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "fixedCharges": {
+          "default": [],
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "interval": {
+                "type": "string",
+                "enum": [
+                  "month",
+                  "year",
+                  "one-time"
+                ]
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "amount",
+              "interval"
+            ]
+          }
+        },
+        "meters": {
+          "default": [],
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "request",
+                  "GB",
+                  "GB-month",
+                  "GB-transferred",
+                  "token",
+                  "input-token",
+                  "output-token",
+                  "hour",
+                  "vCPU-hour",
+                  "GB-hour",
+                  "build-minute",
+                  "email",
+                  "MAU",
+                  "row-read",
+                  "row-written",
+                  "neuron",
+                  "image",
+                  "second",
+                  "character",
+                  "other"
+                ]
+              },
+              "included": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "quotaPeriod": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "lifetime",
+                  "none"
+                ]
+              },
+              "overage": {
+                "type": "string",
+                "enum": [
+                  "billed",
+                  "blocked",
+                  "throttled",
+                  "requires-upgrade",
+                  "unknown"
+                ]
+              },
+              "pricing": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "graduated",
+                          "volume",
+                          "flat"
+                        ]
+                      },
+                      "unitSize": {
+                        "default": 1,
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1000000000000000
+                      },
+                      "appliesTo": {
+                        "default": "billable",
+                        "type": "string",
+                        "enum": [
+                          "billable",
+                          "total"
+                        ]
+                      },
+                      "tiers": {
+                        "minItems": 1,
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "upTo": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1000000000000000
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "price": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1000000000000
+                            }
+                          },
+                          "required": [
+                            "upTo",
+                            "price"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "model",
+                      "tiers"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "notes": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "unit",
+              "included",
+              "quotaPeriod",
+              "overage",
+              "pricing"
+            ]
+          }
+        },
+        "pricingClassification": {
+          "type": "string",
+          "enum": [
+            "RECURRING_FREE",
+            "FREE_TRIAL",
+            "CREDIT_BASED",
+            "OPEN_SOURCE_SELF_HOSTED",
+            "CONDITIONAL_FREE",
+            "PAID",
+            "UNVERIFIED",
+            "DISCONTINUED"
+          ]
+        },
+        "paymentMethodRequired": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "overagesPossible": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "commercialUse": {
+          "type": "string",
+          "enum": [
+            "allowed",
+            "prohibited",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "availability": {
+              "type": "string",
+              "enum": [
+                "global",
+                "restricted",
+                "unknown"
+              ]
+            },
+            "included": {
+              "default": [],
+              "maxItems": 300,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              }
+            },
+            "excluded": {
+              "default": [],
+              "maxItems": 300,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              }
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "availability"
+          ]
+        },
+        "capabilities": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "partially-verified",
+            "unverified"
+          ]
+        },
+        "lastVerified": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "currency"
+      ]
+    },
+    "usage": {
+      "default": {},
+      "description": "Monthly usage keyed by meter id, e.g. {\"requests\": 2000000}. null = unknown.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000000
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "exchangeRates": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000
+      },
+      "description": "Units of the target currency per 1 unit of the keyed currency, supplied by the caller."
+    },
+    "peakDayFactor": {
+      "default": 1,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100
+    }
+  }
+}

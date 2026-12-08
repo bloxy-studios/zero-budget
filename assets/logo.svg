@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" role="img" aria-labelledby="zb-logo-title">
+  <title id="zb-logo-title">ZeroBudget</title>
+  <rect width="64" height="64" rx="14" fill="#101512"/>
+  <circle cx="30" cy="34" r="17" fill="none" stroke="#F3EFE6" stroke-width="7" stroke-dasharray="91.98 14.83" transform="rotate(-20 30 34)"/>
+  <rect x="37.52" y="17.48" width="9" height="9" fill="#4ADE80"/>
+  <text x="84" y="43" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="30" font-weight="600" letter-spacing="-0.5" fill="#101512">zero<tspan fill="#2F9E5B">budget</tspan></text>
+</svg>

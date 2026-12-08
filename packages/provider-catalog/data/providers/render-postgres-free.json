@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../schemas/provider.schema.json",
+  "schemaVersion": "1.0.0",
+  "kind": "plan",
+  "id": "render-postgres-free",
+  "provider": "Render",
+  "product": "Postgres",
+  "plan": "Free",
+  "category": "database-postgres",
+  "website": "https://render.com/",
+  "pricingClassification": "FREE_TRIAL",
+  "currency": "USD",
+  "fixedCharges": [
+    {
+      "amount": 0,
+      "interval": "month",
+      "description": "Plan fee"
+    }
+  ],
+  "meters": [
+    {
+      "id": "storage",
+      "description": "Database storage",
+      "unit": "GB",
+      "included": 1,
+      "quotaPeriod": "none",
+      "overage": "blocked",
+      "pricing": null,
+      "notes": "Fixed 1 GB storage capacity; 256 MB RAM, 100 connections (pricing page)."
+    }
+  ],
+  "paymentMethodRequired": false,
+  "overagesPossible": false,
+  "commercialUse": "unknown",
+  "regions": {
+    "availability": "unknown",
+    "included": [],
+    "excluded": [],
+    "notes": "No country/region availability restrictions stated on the fetched official pages."
+  },
+  "license": null,
+  "expiration": {
+    "type": "fixed-duration",
+    "durationDays": 30,
+    "date": null,
+    "notes": "Free Postgres databases expire 30 days after creation; 14-day grace period to upgrade, after which the database and its data are deleted."
+  },
+  "capabilities": ["postgres", "managed-database"],
+  "limitations": [
+    "Expires 30 days after creation; deleted after a further 14-day grace period",
+    "Fixed 1 GB storage, 256 MB RAM",
+    "Not intended for production use"
+  ],
+  "sources": [
+    {
+      "url": "https://render.com/docs/free",
+      "title": "Deploy for Free",
+      "type": "docs",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://render.com/pricing",
+      "title": "Render pricing",
+      "type": "pricing",
+      "retrievedAt": "2026-12-08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-08",
+    "method": "Manual review of official Render free-tier docs and pricing page",
+    "notes": "Classified FREE_TRIAL because each free database is time-limited (30 days)."
+  },
+  "fixture": false
+}
